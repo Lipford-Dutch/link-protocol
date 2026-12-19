@@ -1,0 +1,16 @@
+{
+  "protocol": "link/v1",
+  "code": "ldpair_zJ1jYbGhT7o63Btt",
+  "peer": {
+    "app": "rapport",
+    "version": "0.3.0",
+    "instance_id": "inst_01JF8Z9A8B7C6D5E4F3G2H1J0K",
+    "origin": "http://localhost:3001",
+    "receives_push": false
+  },
+  "credentials": {
+    "token": "ldlink_QLaREdQZCGineVgNgL9U2qAhiqhpgQfy",
+    "signing_secret": "whsec_ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8="
+  },
+  "scopes": []
+}

@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "pairing_code_expired",
+    "message": "Code expired."
+  }
+}

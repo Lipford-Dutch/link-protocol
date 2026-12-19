@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lipford-Dutch/link-protocol/main/schemas/rapport-cairn-project-create-request.schema.json",
+  "title": "rapport -> cairn: start a project from a won deal",
+  "description": "Body Rapport sends to Cairn's POST /api/projects with its Link token (scope projects:write) and Idempotency-Key: rapport:deal:<deal id>:won. Only ever sent after a person clicked Start project on a won deal; never from imports. Closed object: no description, notes, value or contact data.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "name", "template_id", "member_emails", "external_ref", "trigger"],
+  "properties": {
+    "protocol": { "$ref": "common.schema.json#/$defs/protocol" },
+    "name": {
+      "allOf": [
+        { "$ref": "common.schema.json#/$defs/plain_text" },
+        { "minLength": 1 }
+      ]
+    },
+    "template_id": {
+      "description": "A Cairn template the Cairn owner allowed this connection to use, or null for a blank project.",
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "common.schema.json#/$defs/record_id" }
+      ]
+    },
+    "member_emails": {
+      "description": "Emails of people to add. Cairn adds only matching active people (never agents, never client accounts) and silently skips the rest.",
+      "type": "array",
+      "maxItems": 50,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "maxLength": 254,
+        "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+      }
+    },
+    "external_ref": {
+      "description": "The won deal. Cairn stores it as a team-only link (hidden from the client role).",
+      "allOf": [
+        { "$ref": "common.schema.json#/$defs/record_ref" },
+        {
+          "required": ["title"],
+          "properties": {
+            "app": { "const": "rapport" },
+            "type": { "const": "deal" }
+          }
+        }
+      ]
+    },
+    "trigger": {
+      "description": "Always user_action in v1: a person clicked Start project. Imports and automations never create projects.",
+      "const": "user_action"
+    }
+  }
+}

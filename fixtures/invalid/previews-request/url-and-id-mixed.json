@@ -1,0 +1,10 @@
+{
+  "protocol": "link/v1",
+  "refs": [
+    {
+      "url": "https://cairn.example.com/projects/3",
+      "type": "project",
+      "id": "3"
+    }
+  ]
+}

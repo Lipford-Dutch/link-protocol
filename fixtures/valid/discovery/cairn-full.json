@@ -1,0 +1,11 @@
+{
+  "protocol": "link/v1",
+  "app": "cairn",
+  "version": "0.5.0",
+  "instance_id": "inst_01JF8Z3K4M5N6P7Q8R9S0T1V2W",
+  "endpoints": {
+    "link": "/api/link/v1",
+    "mcp": "/mcp",
+    "docs": "/docs/link"
+  }
+}

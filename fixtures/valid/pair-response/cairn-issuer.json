@@ -1,0 +1,22 @@
+{
+  "protocol": "link/v1",
+  "connection_id": "conn_01JF8ZC0NN3CT10N0000000001",
+  "peer": {
+    "app": "cairn",
+    "version": "0.5.0",
+    "instance_id": "inst_01JF8Z3K4M5N6P7Q8R9S0T1V2W",
+    "origin": "https://cairn.example.com",
+    "receives_push": true
+  },
+  "credentials": {
+    "token": "ldlink_pyX7m2wv1Udm7DSVMc6W6JgaMydivbfkQWzs1Bb65mx",
+    "signing_secret": "whsec_ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8="
+  },
+  "scopes": [
+    "previews:read",
+    "events:read",
+    "events:write",
+    "projects:write"
+  ],
+  "created_at": "2026-12-19T15:04:05Z"
+}

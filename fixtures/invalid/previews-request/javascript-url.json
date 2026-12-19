@@ -1,0 +1,8 @@
+{
+  "protocol": "link/v1",
+  "refs": [
+    {
+      "url": "javascript:alert(1)"
+    }
+  ]
+}

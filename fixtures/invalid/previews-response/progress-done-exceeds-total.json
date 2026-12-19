@@ -1,0 +1,48 @@
+{
+  "protocol": "link/v1",
+  "cache_seconds": 300,
+  "previews": [
+    {
+      "ref": {
+        "url": "https://cairn.example.com/projects/3"
+      },
+      "preview": {
+        "type": "project",
+        "id": "3",
+        "url": "https://cairn.example.com/projects/3",
+        "title": "Website rebuild",
+        "status": "Active",
+        "subtitle": "Acme Corp",
+        "progress": {
+          "done": 19,
+          "total": 18
+        },
+        "updated_at": "2026-12-19T14:58:00Z"
+      }
+    },
+    {
+      "ref": {
+        "type": "card",
+        "id": "88"
+      },
+      "preview": {
+        "type": "card",
+        "id": "88",
+        "url": "https://cairn.example.com/projects/3/cards/88",
+        "title": "Launch homepage",
+        "status": "In progress",
+        "progress": {
+          "done": 2,
+          "total": 5
+        },
+        "updated_at": "2026-12-19T13:10:00Z"
+      }
+    },
+    {
+      "ref": {
+        "url": "https://cairn.example.com/projects/999"
+      },
+      "preview": null
+    }
+  ]
+}

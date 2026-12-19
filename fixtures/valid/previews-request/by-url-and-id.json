@@ -1,0 +1,15 @@
+{
+  "protocol": "link/v1",
+  "refs": [
+    {
+      "url": "https://cairn.example.com/projects/3"
+    },
+    {
+      "type": "card",
+      "id": "88"
+    },
+    {
+      "url": "https://cairn.example.com/projects/999"
+    }
+  ]
+}

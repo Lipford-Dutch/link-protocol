@@ -1,0 +1,9 @@
+{
+  "protocol": "link/v1",
+  "app": "datum",
+  "version": "0.2.0",
+  "endpoints": {
+    "link": "/api/link/v1",
+    "docs": "https://datum.example.com/docs/link"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "pairing_code_invalid",
+    "message": "That pairing code is not valid. Ask the other app's owner for a new one."
+  }
+}

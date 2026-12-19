@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lipford-Dutch/link-protocol/main/schemas/discovery.schema.json",
+  "title": "GET /.well-known/lipford-dutch.json",
+  "description": "Public, unauthenticated discovery document. Carries zero PII: no workspace, owner, user, project or record names, counts or emails. Unknown fields are refused so nothing leaks by accident.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "app", "version", "endpoints"],
+  "properties": {
+    "protocol": { "$ref": "common.schema.json#/$defs/protocol" },
+    "app": { "$ref": "common.schema.json#/$defs/app" },
+    "version": { "$ref": "common.schema.json#/$defs/semver" },
+    "instance_id": { "$ref": "common.schema.json#/$defs/instance_id" },
+    "endpoints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["link"],
+      "properties": {
+        "link": {
+          "description": "Link v1 base path. Fixed in v1.",
+          "const": "/api/link/v1"
+        },
+        "mcp": { "$ref": "common.schema.json#/$defs/path" },
+        "docs": {
+          "anyOf": [
+            { "$ref": "common.schema.json#/$defs/path" },
+            { "$ref": "common.schema.json#/$defs/url" }
+          ]
+        }
+      }
+    }
+  }
+}

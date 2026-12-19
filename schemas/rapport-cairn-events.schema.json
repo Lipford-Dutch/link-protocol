@@ -1,0 +1,331 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lipford-Dutch/link-protocol/main/schemas/rapport-cairn-events.schema.json",
+  "title": "rapport <-> cairn profile events",
+  "description": "Every event a rapport or cairn install may send to its paired peer under the rapport-cairn profile. Each is a valid Link v1 envelope whose type, subject, links and data are pinned down here. data objects are closed: no notes, bodies, emails or (unless opted in) money can ride along.",
+  "allOf": [
+    { "$ref": "event-envelope.schema.json" },
+    {
+      "oneOf": [
+        { "$ref": "#/$defs/cairn.project.created" },
+        { "$ref": "#/$defs/cairn.todo_list.completed" },
+        { "$ref": "#/$defs/cairn.hill_chart.milestone" },
+        { "$ref": "#/$defs/cairn.project.archived" },
+        { "$ref": "#/$defs/cairn.project.restored" },
+        { "$ref": "#/$defs/cairn.link.created" },
+        { "$ref": "#/$defs/cairn.link.deleted" },
+        { "$ref": "#/$defs/rapport.deal.won" },
+        { "$ref": "#/$defs/rapport.deal.lost" },
+        { "$ref": "#/$defs/rapport.deal.reopened" },
+        { "$ref": "#/$defs/rapport.deal.stage_changed" },
+        { "$ref": "#/$defs/rapport.link.created" },
+        { "$ref": "#/$defs/rapport.link.deleted" }
+      ]
+    }
+  ],
+  "$defs": {
+    "cairn_project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "url"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/record_id" },
+        "name": { "$ref": "common.schema.json#/$defs/plain_text" },
+        "url": { "$ref": "common.schema.json#/$defs/url" }
+      }
+    },
+    "cairn_todo_list": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "url"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/record_id" },
+        "name": { "$ref": "common.schema.json#/$defs/plain_text" },
+        "url": { "$ref": "common.schema.json#/$defs/url" }
+      }
+    },
+    "rapport_deal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "url", "stage"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/record_id" },
+        "title": { "$ref": "common.schema.json#/$defs/plain_text" },
+        "url": { "$ref": "common.schema.json#/$defs/url" },
+        "stage": { "$ref": "common.schema.json#/$defs/plain_text" }
+      }
+    },
+    "rapport_company": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "url"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/record_id" },
+        "name": { "$ref": "common.schema.json#/$defs/plain_text" },
+        "url": { "$ref": "common.schema.json#/$defs/url" }
+      }
+    },
+    "deal_value": {
+      "description": "Present ONLY when the Rapport owner enabled share_deal_value on this connection. Omitted by default.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["amount", "currency"],
+      "properties": {
+        "amount": { "type": "string", "pattern": "^[0-9]{1,15}(?:\\.[0-9]{1,4})?$" },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" }
+      }
+    },
+
+    "from_cairn": {
+      "properties": { "source": { "properties": { "app": { "const": "cairn" } } } }
+    },
+    "from_rapport": {
+      "properties": { "source": { "properties": { "app": { "const": "rapport" } } } }
+    },
+    "rapport_links": {
+      "description": "Linked Rapport deals/companies (at least one).",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "properties": {
+          "app": { "const": "rapport" },
+          "type": { "enum": ["deal", "company"] }
+        }
+      }
+    },
+    "cairn_links": {
+      "description": "Linked Cairn projects/cards (at least one).",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "properties": {
+          "app": { "const": "cairn" },
+          "type": { "enum": ["project", "card"] }
+        }
+      }
+    },
+    "cairn_project_subject": {
+      "properties": { "app": { "const": "cairn" }, "type": { "const": "project" } }
+    },
+    "rapport_deal_subject": {
+      "properties": { "app": { "const": "rapport" }, "type": { "const": "deal" } }
+    },
+    "empty_data": { "type": "object", "maxProperties": 0 },
+
+    "cairn.project.created": {
+      "allOf": [{ "$ref": "#/$defs/from_cairn" }],
+      "properties": {
+        "type": { "const": "project.created" },
+        "subject": { "$ref": "#/$defs/cairn_project_subject" },
+        "links": { "$ref": "#/$defs/rapport_links" },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["project", "template"],
+          "properties": {
+            "project": { "$ref": "#/$defs/cairn_project" },
+            "template": {
+              "oneOf": [
+                { "type": "null" },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["id", "name"],
+                  "properties": {
+                    "id": { "$ref": "common.schema.json#/$defs/record_id" },
+                    "name": { "$ref": "common.schema.json#/$defs/plain_text" }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "cairn.todo_list.completed": {
+      "allOf": [{ "$ref": "#/$defs/from_cairn" }],
+      "properties": {
+        "type": { "const": "todo_list.completed" },
+        "subject": { "properties": { "app": { "const": "cairn" }, "type": { "const": "todo_list" } } },
+        "links": { "$ref": "#/$defs/rapport_links" },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["project", "todo_list", "progress"],
+          "properties": {
+            "project": { "$ref": "#/$defs/cairn_project" },
+            "todo_list": { "$ref": "#/$defs/cairn_todo_list" },
+            "progress": {
+              "description": "Whole-project to-do progress after this list completed.",
+              "$ref": "common.schema.json#/$defs/progress"
+            }
+          }
+        }
+      }
+    },
+    "cairn.hill_chart.milestone": {
+      "allOf": [{ "$ref": "#/$defs/from_cairn" }],
+      "properties": {
+        "type": { "const": "hill_chart.milestone" },
+        "subject": { "$ref": "#/$defs/cairn_project_subject" },
+        "links": { "$ref": "#/$defs/rapport_links" },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["project", "milestone", "position"],
+          "properties": {
+            "project": { "$ref": "#/$defs/cairn_project" },
+            "milestone": {
+              "description": "over_the_hill: a point crossed 50 going downhill. done: a point reached 100.",
+              "enum": ["over_the_hill", "done"]
+            },
+            "position": { "type": "integer", "minimum": 50, "maximum": 100 }
+          },
+          "allOf": [
+            {
+              "if": { "properties": { "milestone": { "const": "done" } } },
+              "then": { "properties": { "position": { "const": 100 } } },
+              "else": { "properties": { "position": { "maximum": 99 } } }
+            }
+          ]
+        }
+      }
+    },
+    "cairn.project.archived": {
+      "allOf": [{ "$ref": "#/$defs/from_cairn" }],
+      "properties": {
+        "type": { "const": "project.archived" },
+        "subject": { "$ref": "#/$defs/cairn_project_subject" },
+        "links": { "$ref": "#/$defs/rapport_links" },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["project"],
+          "properties": { "project": { "$ref": "#/$defs/cairn_project" } }
+        }
+      }
+    },
+    "cairn.project.restored": {
+      "allOf": [{ "$ref": "#/$defs/from_cairn" }],
+      "properties": {
+        "type": { "const": "project.restored" },
+        "subject": { "$ref": "#/$defs/cairn_project_subject" },
+        "links": { "$ref": "#/$defs/rapport_links" },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["project"],
+          "properties": { "project": { "$ref": "#/$defs/cairn_project" } }
+        }
+      }
+    },
+    "cairn.link.created": {
+      "allOf": [{ "$ref": "#/$defs/from_cairn" }],
+      "properties": {
+        "type": { "const": "link.created" },
+        "subject": { "properties": { "app": { "const": "cairn" }, "type": { "enum": ["project", "card"] } } },
+        "links": { "allOf": [{ "$ref": "#/$defs/rapport_links" }, { "maxItems": 1 }] },
+        "data": { "$ref": "#/$defs/empty_data" }
+      }
+    },
+    "cairn.link.deleted": {
+      "allOf": [{ "$ref": "#/$defs/from_cairn" }],
+      "properties": {
+        "type": { "const": "link.deleted" },
+        "subject": { "properties": { "app": { "const": "cairn" }, "type": { "enum": ["project", "card"] } } },
+        "links": { "allOf": [{ "$ref": "#/$defs/rapport_links" }, { "maxItems": 1 }] },
+        "data": { "$ref": "#/$defs/empty_data" }
+      }
+    },
+
+    "rapport.deal.won": {
+      "allOf": [{ "$ref": "#/$defs/from_rapport" }],
+      "properties": {
+        "type": { "const": "deal.won" },
+        "subject": { "$ref": "#/$defs/rapport_deal_subject" },
+        "links": { "$ref": "#/$defs/cairn_links" },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["deal", "company", "won_at"],
+          "properties": {
+            "deal": { "$ref": "#/$defs/rapport_deal" },
+            "company": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/rapport_company" }] },
+            "won_at": { "$ref": "common.schema.json#/$defs/timestamp" },
+            "value": { "$ref": "#/$defs/deal_value" }
+          }
+        }
+      }
+    },
+    "rapport.deal.lost": {
+      "allOf": [{ "$ref": "#/$defs/from_rapport" }],
+      "properties": {
+        "type": { "const": "deal.lost" },
+        "subject": { "$ref": "#/$defs/rapport_deal_subject" },
+        "links": { "$ref": "#/$defs/cairn_links" },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["deal", "company"],
+          "properties": {
+            "deal": { "$ref": "#/$defs/rapport_deal" },
+            "company": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/rapport_company" }] }
+          }
+        }
+      }
+    },
+    "rapport.deal.reopened": {
+      "allOf": [{ "$ref": "#/$defs/from_rapport" }],
+      "properties": {
+        "type": { "const": "deal.reopened" },
+        "subject": { "$ref": "#/$defs/rapport_deal_subject" },
+        "links": { "$ref": "#/$defs/cairn_links" },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["deal", "company"],
+          "properties": {
+            "deal": { "$ref": "#/$defs/rapport_deal" },
+            "company": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/rapport_company" }] }
+          }
+        }
+      }
+    },
+    "rapport.deal.stage_changed": {
+      "allOf": [{ "$ref": "#/$defs/from_rapport" }],
+      "properties": {
+        "type": { "const": "deal.stage_changed" },
+        "subject": { "$ref": "#/$defs/rapport_deal_subject" },
+        "links": { "$ref": "#/$defs/cairn_links" },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["deal", "from_stage", "to_stage"],
+          "properties": {
+            "deal": { "$ref": "#/$defs/rapport_deal" },
+            "from_stage": { "$ref": "common.schema.json#/$defs/plain_text" },
+            "to_stage": { "$ref": "common.schema.json#/$defs/plain_text" }
+          }
+        }
+      }
+    },
+    "rapport.link.created": {
+      "allOf": [{ "$ref": "#/$defs/from_rapport" }],
+      "properties": {
+        "type": { "const": "link.created" },
+        "subject": { "properties": { "app": { "const": "rapport" }, "type": { "enum": ["deal", "company"] } } },
+        "links": { "allOf": [{ "$ref": "#/$defs/cairn_links" }, { "maxItems": 1 }] },
+        "data": { "$ref": "#/$defs/empty_data" }
+      }
+    },
+    "rapport.link.deleted": {
+      "allOf": [{ "$ref": "#/$defs/from_rapport" }],
+      "properties": {
+        "type": { "const": "link.deleted" },
+        "subject": { "properties": { "app": { "const": "rapport" }, "type": { "enum": ["deal", "company"] } } },
+        "links": { "allOf": [{ "$ref": "#/$defs/cairn_links" }, { "maxItems": 1 }] },
+        "data": { "$ref": "#/$defs/empty_data" }
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lipford-Dutch/link-protocol/main/schemas/error.schema.json",
+  "title": "Link v1 error response",
+  "description": "Body of every non-2xx Link v1 response.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["error"],
+  "properties": {
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message"],
+      "properties": {
+        "code": {
+          "enum": [
+            "invalid_request",
+            "protocol_unsupported",
+            "pairing_code_invalid",
+            "unauthorized",
+            "forbidden",
+            "scope_missing",
+            "connection_paused",
+            "connection_revoked",
+            "signature_invalid",
+            "timestamp_out_of_window",
+            "address_not_allowed",
+            "idempotency_conflict",
+            "rate_limited",
+            "not_found",
+            "cursor_expired",
+            "internal_error"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^[^\\u0000-\\u001f\\u007f]*$"
+        },
+        "retry_after": {
+          "description": "Seconds to wait before retrying (mirrors the Retry-After header).",
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

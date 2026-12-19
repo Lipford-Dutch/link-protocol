@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lipford-Dutch/link-protocol/main/schemas/event-envelope.schema.json",
+  "title": "Link v1 event envelope",
+  "description": "The body of POST /api/link/v1/events (one event per signed delivery) and each item of the pull feed. Profiles constrain type and data further.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "id", "type", "occurred_at", "source", "subject", "actor", "links", "cause", "data"],
+  "properties": {
+    "protocol": { "$ref": "common.schema.json#/$defs/protocol" },
+    "id": {
+      "description": "Idempotency key for the event. On push it equals the webhook-id header; receivers ignore ids they have already processed.",
+      "$ref": "common.schema.json#/$defs/event_id"
+    },
+    "type": { "$ref": "common.schema.json#/$defs/event_type" },
+    "occurred_at": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["app", "instance_id"],
+      "properties": {
+        "app": { "$ref": "common.schema.json#/$defs/app" },
+        "instance_id": { "$ref": "common.schema.json#/$defs/instance_id" }
+      }
+    },
+    "subject": {
+      "description": "The source app's record the event is about.",
+      "$ref": "common.schema.json#/$defs/record_ref"
+    },
+    "actor": {
+      "description": "Who caused it: a display name only, never an email. null when unknown.",
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "name"],
+          "properties": {
+            "kind": { "enum": ["person", "agent", "system"] },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "^[^\\u0000-\\u001f\\u007f@]*$"
+            }
+          }
+        }
+      ]
+    },
+    "links": {
+      "description": "The receiver's records linked to the subject (external refs), so the receiver never guesses which record an event belongs to.",
+      "type": "array",
+      "maxItems": 50,
+      "items": { "$ref": "common.schema.json#/$defs/record_ref" }
+    },
+    "cause": {
+      "description": "Id of the event that triggered this one, for loop detection. A receiver ignores events whose cause is one of its own.",
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "common.schema.json#/$defs/event_id" }
+      ]
+    },
+    "data": {
+      "description": "Event-specific payload, constrained by profiles.",
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lipford-Dutch/link-protocol/main/schemas/previews-response.schema.json",
+  "title": "POST /api/link/v1/previews 200 response",
+  "description": "One result per requested ref, in request order. preview is null when the record does not exist OR is outside the connection's scope; the two cases are indistinguishable on purpose.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "cache_seconds", "previews"],
+  "properties": {
+    "protocol": { "$ref": "common.schema.json#/$defs/protocol" },
+    "cache_seconds": {
+      "description": "How long the caller may cache these previews. Recommended 300.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3600
+    },
+    "previews": {
+      "type": "array",
+      "maxItems": 25,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "preview"],
+        "properties": {
+          "ref": { "$ref": "previews-request.schema.json#/$defs/preview_ref" },
+          "preview": {
+            "oneOf": [
+              { "type": "null" },
+              { "$ref": "#/$defs/preview" }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "preview": {
+      "description": "Sanitized, plain-text badge data. No HTML, emails, notes, money or member lists.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id", "url", "title", "updated_at"],
+      "properties": {
+        "type": { "$ref": "common.schema.json#/$defs/record_type" },
+        "id": { "$ref": "common.schema.json#/$defs/record_id" },
+        "url": { "$ref": "common.schema.json#/$defs/url" },
+        "title": { "$ref": "common.schema.json#/$defs/plain_text" },
+        "status": {
+          "description": "Short human status, e.g. Active, Archived, Won, In progress.",
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^[^\\u0000-\\u001f\\u007f]*$"
+        },
+        "subtitle": { "$ref": "common.schema.json#/$defs/plain_text" },
+        "progress": { "$ref": "common.schema.json#/$defs/progress" },
+        "updated_at": { "$ref": "common.schema.json#/$defs/timestamp" }
+      }
+    }
+  }
+}

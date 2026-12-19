@@ -1,0 +1,22 @@
+{
+  "protocol": "link/v1",
+  "name": "Website rebuild",
+  "template_id": "7",
+  "member_emails": [
+    "sam@example.com",
+    "alex@example.com"
+  ],
+  "external_ref": {
+    "app": "rapport",
+    "instance_id": "inst_01JF8Z9A8B7C6D5E4F3G2H1J0K",
+    "type": "deal",
+    "id": "42",
+    "url": "https://crm.example.com/deals/42",
+    "title": "Website rebuild"
+  },
+  "trigger": "user_action",
+  "value": {
+    "amount": "45000.00",
+    "currency": "USD"
+  }
+}

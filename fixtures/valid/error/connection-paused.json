@@ -1,0 +1,6 @@
+{
+  "error": {
+    "code": "connection_paused",
+    "message": "This connection is paused because the install was restored from a backup."
+  }
+}

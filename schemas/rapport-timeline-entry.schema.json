@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lipford-Dutch/link-protocol/main/schemas/rapport-timeline-entry.schema.json",
+  "title": "rapport: timeline entry written for a Cairn milestone",
+  "description": "The Activity Rapport writes on a linked deal (or company) when it accepts a Cairn milestone event. A system entry, so it never resets last_activity_at and deal rotting detection keeps working.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "system_entry", "agent_name", "subject", "body", "url", "occurred_at", "link_event_id"],
+  "properties": {
+    "kind": { "const": "note" },
+    "system_entry": { "const": true },
+    "agent_name": { "const": "Cairn" },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id"],
+      "properties": {
+        "type": { "enum": ["Deal", "Company"] },
+        "id": { "$ref": "common.schema.json#/$defs/record_id" }
+      }
+    },
+    "body": {
+      "description": "One plain-text line built from the event, e.g. \"Cairn: To-do list 'Launch checklist' completed (12 of 18 done)\".",
+      "type": "string",
+      "minLength": 7,
+      "maxLength": 500,
+      "pattern": "^Cairn: [^\\u0000-\\u001f\\u007f]+$"
+    },
+    "url": {
+      "description": "Absolute link back to the Cairn record.",
+      "$ref": "common.schema.json#/$defs/url"
+    },
+    "occurred_at": {
+      "description": "The event's occurred_at, not the time Rapport received it.",
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "link_event_id": {
+      "description": "The Link event id; Rapport writes at most one entry per (event id, subject).",
+      "$ref": "common.schema.json#/$defs/event_id"
+    }
+  }
+}

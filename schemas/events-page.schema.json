@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lipford-Dutch/link-protocol/main/schemas/events-page.schema.json",
+  "title": "GET /api/link/v1/events?after=<cursor> 200 response",
+  "description": "Pull feed page, oldest first. Pass next_cursor back as after to continue; when has_more is false keep next_cursor and poll again later.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "events", "next_cursor", "has_more"],
+  "properties": {
+    "protocol": { "$ref": "common.schema.json#/$defs/protocol" },
+    "events": {
+      "type": "array",
+      "maxItems": 100,
+      "items": { "$ref": "event-envelope.schema.json" }
+    },
+    "next_cursor": {
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "common.schema.json#/$defs/cursor" }
+      ]
+    },
+    "has_more": { "type": "boolean" }
+  },
+  "if": { "properties": { "has_more": { "const": true } } },
+  "then": { "properties": { "next_cursor": { "$ref": "common.schema.json#/$defs/cursor" } } }
+}

@@ -1,0 +1,21 @@
+{
+  "protocol": "link/v1",
+  "cache_seconds": 300,
+  "previews": [
+    {
+      "ref": {
+        "type": "deal",
+        "id": "42"
+      },
+      "preview": {
+        "type": "deal",
+        "id": "42",
+        "url": "https://crm.example.com/deals/42",
+        "title": "Website rebuild",
+        "status": "Won",
+        "subtitle": "Acme Corp",
+        "updated_at": "2026-12-19T15:04:05Z"
+      }
+    }
+  ]
+}
