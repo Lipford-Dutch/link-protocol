@@ -1,0 +1,17 @@
+{
+  "protocol": "link/v1",
+  "kind": "todo",
+  "project_id": "3",
+  "title": "Verify SSL renewal runbook",
+  "target_id": null,
+  "external_ref": {
+    "app": "techat",
+    "instance_id": "inst_01JF8Z7T6U5V4W3X2Y1Z0A9B8C",
+    "type": "thread",
+    "id": "thr_201",
+    "url": "https://chat.example.com/rooms/14/threads/thr_201",
+    "title": "Launch readiness checklist"
+  },
+  "visible_to_clients": false,
+  "trigger": "user_action"
+}

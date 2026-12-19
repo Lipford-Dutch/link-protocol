@@ -1,0 +1,44 @@
+{
+  "protocol": "link/v1",
+  "id": "evt_01JF91B0000000000000000001",
+  "type": "check_in.answered",
+  "occurred_at": "2026-12-29T16:00:00Z",
+  "source": {
+    "app": "cairn",
+    "instance_id": "inst_01JF8Z3K4M5N6P7Q8R9S0T1V2W"
+  },
+  "subject": {
+    "app": "cairn",
+    "type": "check_in",
+    "id": "19",
+    "url": "https://cairn.example.com/projects/3/check_ins/19",
+    "title": "What did you ship this week?"
+  },
+  "actor": {
+    "kind": "person",
+    "name": "Alex Chen"
+  },
+  "links": [
+    {
+      "app": "techat",
+      "type": "room",
+      "id": "14",
+      "url": "https://chat.example.com/rooms/14"
+    }
+  ],
+  "cause": null,
+  "data": {
+    "project": {
+      "id": "3",
+      "name": "Website rebuild",
+      "url": "https://cairn.example.com/projects/3"
+    },
+    "check_in": {
+      "id": "19",
+      "question": "What did you ship this week?",
+      "url": "https://cairn.example.com/projects/3/check_ins/19"
+    },
+    "answered_count": 4,
+    "answer_body": "Private check-in text must never be forwarded"
+  }
+}

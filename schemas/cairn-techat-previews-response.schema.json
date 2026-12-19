@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lipford-Dutch/link-protocol/main/schemas/cairn-techat-previews-response.schema.json",
+  "title": "cairn <-> techat: POST /api/link/v1/previews 200 response",
+  "description": "Profile-constrained preview response for Cairn projects/cards/to-dos shown in Techat and Techat rooms/threads shown in Cairn (team-only, never exposed to Cairn's client role, no message history dump).",
+  "allOf": [
+    { "$ref": "previews-response.schema.json" },
+    {
+      "properties": {
+        "previews": {
+          "items": {
+            "properties": {
+              "ref": {
+                "properties": {
+                  "type": { "enum": ["project", "card", "todo", "room", "thread"] }
+                }
+              },
+              "preview": {
+                "if": { "type": "object" },
+                "then": {
+                  "oneOf": [
+                    { "$ref": "#/$defs/cairn_preview" },
+                    { "$ref": "#/$defs/techat_preview" }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "cairn_preview": {
+      "description": "Cairn project, card or to-do badge shown in Techat.",
+      "properties": {
+        "type": { "enum": ["project", "card", "todo"] }
+      }
+    },
+    "techat_preview": {
+      "description": "Techat room or thread chip shown in Cairn (team-only). Strictly metadata only: no message history dump, no message bodies, no member list and no progress field.",
+      "properties": {
+        "type": { "enum": ["room", "thread"] }
+      },
+      "not": {
+        "required": ["progress"]
+      }
+    }
+  }
+}

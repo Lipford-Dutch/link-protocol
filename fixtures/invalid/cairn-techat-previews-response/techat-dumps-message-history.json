@@ -1,0 +1,22 @@
+{
+  "protocol": "link/v1",
+  "cache_seconds": 300,
+  "previews": [
+    {
+      "ref": {
+        "url": "https://chat.example.com/rooms/14"
+      },
+      "preview": {
+        "type": "room",
+        "id": "14",
+        "url": "https://chat.example.com/rooms/14",
+        "title": "Website rebuild",
+        "status": "Active",
+        "updated_at": "2026-12-28T17:40:00Z",
+        "messages": [
+          "Message history dumps are strictly forbidden in previews"
+        ]
+      }
+    }
+  ]
+}

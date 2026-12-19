@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lipford-Dutch/link-protocol/main/schemas/cairn-techat-item-create-response.schema.json",
+  "title": "cairn -> techat: card or to-do created",
+  "description": "Cairn's 201 (created) or 200 (idempotent replay of the same Idempotency-Key) response to a Send to Cairn request.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "created", "item", "project", "external_ref", "visible_to_clients"],
+  "properties": {
+    "protocol": { "$ref": "common.schema.json#/$defs/protocol" },
+    "created": {
+      "description": "false when this is a replay and the item already existed.",
+      "type": "boolean"
+    },
+    "item": {
+      "allOf": [
+        { "$ref": "common.schema.json#/$defs/record_ref" },
+        {
+          "required": ["title"],
+          "properties": {
+            "app": { "const": "cairn" },
+            "type": { "enum": ["card", "todo"] }
+          }
+        }
+      ]
+    },
+    "project": {
+      "allOf": [
+        { "$ref": "common.schema.json#/$defs/record_ref" },
+        {
+          "required": ["title"],
+          "properties": {
+            "app": { "const": "cairn" },
+            "type": { "const": "project" }
+          }
+        }
+      ]
+    },
+    "external_ref": {
+      "allOf": [
+        { "$ref": "common.schema.json#/$defs/record_ref" },
+        {
+          "properties": {
+            "app": { "const": "techat" },
+            "type": { "enum": ["message", "thread"] }
+          }
+        }
+      ]
+    },
+    "visible_to_clients": {
+      "description": "Confirms the Techat backlink is stored team-only and hidden from Cairn's client role.",
+      "const": false
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "protocol": "link/v1",
+  "kind": "card",
+  "project_id": "3",
+  "title": "Fix checkout timeout on Safari",
+  "target_id": "12",
+  "external_ref": {
+    "app": "techat",
+    "instance_id": "inst_01JF8Z7T6U5V4W3X2Y1Z0A9B8C",
+    "type": "message",
+    "id": "msg_904",
+    "url": "https://chat.example.com/rooms/14/messages/msg_904",
+    "title": "Safari checkout timeout thread"
+  },
+  "visible_to_clients": false,
+  "trigger": "user_action"
+}

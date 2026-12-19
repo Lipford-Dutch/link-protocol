@@ -1,0 +1,23 @@
+{
+  "protocol": "link/v1",
+  "cache_seconds": 300,
+  "previews": [
+    {
+      "ref": {
+        "type": "room",
+        "id": "14"
+      },
+      "preview": {
+        "type": "room",
+        "id": "14",
+        "url": "https://chat.example.com/rooms/14",
+        "title": "Website rebuild",
+        "progress": {
+          "done": 1,
+          "total": 2
+        },
+        "updated_at": "2026-12-28T17:40:00Z"
+      }
+    }
+  ]
+}

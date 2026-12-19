@@ -10,7 +10,7 @@ Link v1 Draft 1 covers the `rapport <-> cairn` pilot (Decision 2A). No app has s
 
 ## Layout
 
-- `SPEC.md`: the authoritative protocol text. Its §13 lists the open items.
+- `SPEC.md`: the authoritative protocol text. Its §14 lists the open items.
 - `schemas/*.schema.json`: draft 2020-12 schemas. Each `$id` is `https://raw.githubusercontent.com/Lipford-Dutch/link-protocol/main/schemas/<file>`. Shared definitions live in `common.schema.json`.
 - `fixtures/valid/<schema>/`, `fixtures/invalid/<schema>/`: every payload schema needs at least one of each. Name each file after what it tests.
 - `fixtures/signing/standard-webhooks-vectors.json`: signing vectors. Never edit an `expected_signature` by hand to make a vector pass.

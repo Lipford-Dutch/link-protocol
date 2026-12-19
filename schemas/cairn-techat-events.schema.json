@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lipford-Dutch/link-protocol/main/schemas/cairn-techat-events.schema.json",
+  "title": "cairn <-> techat profile events",
+  "description": "Every event a cairn or techat install may send to its paired peer under the cairn-techat profile. Each is a valid Link v1 envelope whose type, subject, links and data are pinned down here. data objects are closed: no message bodies, check-in answer bodies, attachments, emails or secrets can ride along.",
+  "allOf": [
+    { "$ref": "event-envelope.schema.json" },
+    {
+      "oneOf": [
+        { "$ref": "#/$defs/cairn.todo_list.completed" },
+        { "$ref": "#/$defs/cairn.card.moved" },
+        { "$ref": "#/$defs/cairn.hill_chart.milestone" },
+        { "$ref": "#/$defs/cairn.check_in.answered" },
+        { "$ref": "#/$defs/cairn.project.archived" },
+        { "$ref": "#/$defs/cairn.link.created" },
+        { "$ref": "#/$defs/cairn.link.deleted" },
+        { "$ref": "#/$defs/techat.link.created" },
+        { "$ref": "#/$defs/techat.link.deleted" }
+      ]
+    }
+  ],
+  "$defs": {
+    "cairn_project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "url"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/record_id" },
+        "name": { "$ref": "common.schema.json#/$defs/plain_text" },
+        "url": { "$ref": "common.schema.json#/$defs/url" }
+      }
+    },
+    "cairn_todo_list": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "url"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/record_id" },
+        "name": { "$ref": "common.schema.json#/$defs/plain_text" },
+        "url": { "$ref": "common.schema.json#/$defs/url" }
+      }
+    },
+    "cairn_card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "url"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/record_id" },
+        "title": { "$ref": "common.schema.json#/$defs/plain_text" },
+        "url": { "$ref": "common.schema.json#/$defs/url" }
+      }
+    },
+    "cairn_check_in": {
+      "description": "Metadata for an automatic check-in. Never carries answer bodies.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "question", "url"],
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/record_id" },
+        "question": { "$ref": "common.schema.json#/$defs/plain_text" },
+        "url": { "$ref": "common.schema.json#/$defs/url" }
+      }
+    },
+
+    "from_cairn": {
+      "properties": { "source": { "properties": { "app": { "const": "cairn" } } } }
+    },
+    "from_techat": {
+      "properties": { "source": { "properties": { "app": { "const": "techat" } } } }
+    },
+    "techat_room_links": {
+      "description": "Linked Techat rooms (at least one) that receive Cairn activity summaries.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "properties": {
+          "app": { "const": "techat" },
+          "type": { "const": "room" }
+        }
+      }
+    },
+    "techat_any_links": {
+      "description": "One linked Techat room, thread or message.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "properties": {
+          "app": { "const": "techat" },
+          "type": { "enum": ["room", "thread", "message"] }
+        }
+      }
+    },
+    "cairn_any_links": {
+      "description": "One linked Cairn project, card or to-do.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "properties": {
+          "app": { "const": "cairn" },
+          "type": { "enum": ["project", "card", "todo"] }
+        }
+      }
+    },
+    "cairn_project_subject": {
+      "properties": { "app": { "const": "cairn" }, "type": { "const": "project" } }
+    },
+    "empty_data": { "type": "object", "maxProperties": 0 },
+
+    "cairn.todo_list.completed": {
+      "allOf": [{ "$ref": "#/$defs/from_cairn" }],
+      "properties": {
+        "type": { "const": "todo_list.completed" },
+        "subject": { "properties": { "app": { "const": "cairn" }, "type": { "const": "todo_list" } } },
+        "links": { "$ref": "#/$defs/techat_room_links" },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["project", "todo_list", "progress"],
+          "properties": {
+            "project": { "$ref": "#/$defs/cairn_project" },
+            "todo_list": { "$ref": "#/$defs/cairn_todo_list" },
+            "progress": {
+              "description": "Whole-project to-do progress after this list completed.",
+              "$ref": "common.schema.json#/$defs/progress"
+            }
+          }
+        }
+      }
+    },
+    "cairn.card.moved": {
+      "allOf": [{ "$ref": "#/$defs/from_cairn" }],
+      "properties": {
+        "type": { "const": "card.moved" },
+        "subject": { "properties": { "app": { "const": "cairn" }, "type": { "const": "card" } } },
+        "links": { "$ref": "#/$defs/techat_room_links" },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["project", "card", "from_column", "to_column"],
+          "properties": {
+            "project": { "$ref": "#/$defs/cairn_project" },
+            "card": { "$ref": "#/$defs/cairn_card" },
+            "from_column": { "$ref": "common.schema.json#/$defs/plain_text" },
+            "to_column": { "$ref": "common.schema.json#/$defs/plain_text" }
+          }
+        }
+      }
+    },
+    "cairn.hill_chart.milestone": {
+      "allOf": [{ "$ref": "#/$defs/from_cairn" }],
+      "properties": {
+        "type": { "const": "hill_chart.milestone" },
+        "subject": { "$ref": "#/$defs/cairn_project_subject" },
+        "links": { "$ref": "#/$defs/techat_room_links" },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["project", "milestone", "position"],
+          "properties": {
+            "project": { "$ref": "#/$defs/cairn_project" },
+            "milestone": {
+              "description": "over_the_hill: a point crossed 50 going downhill. done: a point reached 100.",
+              "enum": ["over_the_hill", "done"]
+            },
+            "position": { "type": "integer", "minimum": 50, "maximum": 100 }
+          },
+          "allOf": [
+            {
+              "if": { "properties": { "milestone": { "const": "done" } } },
+              "then": { "properties": { "position": { "const": 100 } } },
+              "else": { "properties": { "position": { "maximum": 99 } } }
+            }
+          ]
+        }
+      }
+    },
+    "cairn.check_in.answered": {
+      "allOf": [{ "$ref": "#/$defs/from_cairn" }],
+      "properties": {
+        "type": { "const": "check_in.answered" },
+        "subject": { "properties": { "app": { "const": "cairn" }, "type": { "const": "check_in" } } },
+        "links": { "$ref": "#/$defs/techat_room_links" },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["project", "check_in", "answered_count"],
+          "properties": {
+            "project": { "$ref": "#/$defs/cairn_project" },
+            "check_in": { "$ref": "#/$defs/cairn_check_in" },
+            "answered_count": { "type": "integer", "minimum": 1 }
+          }
+        }
+      }
+    },
+    "cairn.project.archived": {
+      "allOf": [{ "$ref": "#/$defs/from_cairn" }],
+      "properties": {
+        "type": { "const": "project.archived" },
+        "subject": { "$ref": "#/$defs/cairn_project_subject" },
+        "links": { "$ref": "#/$defs/techat_room_links" },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["project"],
+          "properties": { "project": { "$ref": "#/$defs/cairn_project" } }
+        }
+      }
+    },
+    "cairn.link.created": {
+      "allOf": [{ "$ref": "#/$defs/from_cairn" }],
+      "properties": {
+        "type": { "const": "link.created" },
+        "subject": { "properties": { "app": { "const": "cairn" }, "type": { "enum": ["project", "card", "todo"] } } },
+        "links": { "$ref": "#/$defs/techat_any_links" },
+        "data": { "$ref": "#/$defs/empty_data" }
+      }
+    },
+    "cairn.link.deleted": {
+      "allOf": [{ "$ref": "#/$defs/from_cairn" }],
+      "properties": {
+        "type": { "const": "link.deleted" },
+        "subject": { "properties": { "app": { "const": "cairn" }, "type": { "enum": ["project", "card", "todo"] } } },
+        "links": { "$ref": "#/$defs/techat_any_links" },
+        "data": { "$ref": "#/$defs/empty_data" }
+      }
+    },
+
+    "techat.link.created": {
+      "allOf": [{ "$ref": "#/$defs/from_techat" }],
+      "properties": {
+        "type": { "const": "link.created" },
+        "subject": { "properties": { "app": { "const": "techat" }, "type": { "enum": ["room", "thread", "message"] } } },
+        "links": { "$ref": "#/$defs/cairn_any_links" },
+        "data": { "$ref": "#/$defs/empty_data" }
+      }
+    },
+    "techat.link.deleted": {
+      "allOf": [{ "$ref": "#/$defs/from_techat" }],
+      "properties": {
+        "type": { "const": "link.deleted" },
+        "subject": { "properties": { "app": { "const": "techat" }, "type": { "enum": ["room", "thread", "message"] } } },
+        "links": { "$ref": "#/$defs/cairn_any_links" },
+        "data": { "$ref": "#/$defs/empty_data" }
+      }
+    }
+  }
+}

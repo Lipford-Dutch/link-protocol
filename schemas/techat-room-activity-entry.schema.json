@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lipford-Dutch/link-protocol/main/schemas/techat-room-activity-entry.schema.json",
+  "title": "techat: room activity summary written for a Cairn event",
+  "description": "The quiet system activity summary Techat posts into a linked room when it accepts a Cairn activity event. Never triggers @mentions, bots or unread-badge storms.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "system_entry", "source_app", "room_id", "body", "url", "occurred_at", "link_event_id"],
+  "properties": {
+    "kind": { "const": "activity_summary" },
+    "system_entry": { "const": true },
+    "source_app": { "const": "cairn" },
+    "room_id": { "$ref": "common.schema.json#/$defs/record_id" },
+    "body": {
+      "description": "One plain-text line built from the event, e.g. \"Cairn: Card 'Fix checkout timeout on Safari' moved from Triage to In progress\".",
+      "type": "string",
+      "minLength": 7,
+      "maxLength": 500,
+      "pattern": "^Cairn: [^\\u0000-\\u001f\\u007f]+$"
+    },
+    "url": {
+      "description": "Absolute link back to the Cairn record.",
+      "$ref": "common.schema.json#/$defs/url"
+    },
+    "occurred_at": {
+      "description": "The event's occurred_at, not the time Techat received it.",
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "link_event_id": {
+      "description": "The Link event id; Techat posts at most one summary per (event id, room_id).",
+      "$ref": "common.schema.json#/$defs/event_id"
+    }
+  }
+}

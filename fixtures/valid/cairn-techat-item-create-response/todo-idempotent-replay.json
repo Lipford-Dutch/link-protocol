@@ -1,0 +1,29 @@
+{
+  "protocol": "link/v1",
+  "created": false,
+  "item": {
+    "app": "cairn",
+    "instance_id": "inst_01JF8Z3K4M5N6P7Q8R9S0T1V2W",
+    "type": "todo",
+    "id": "412",
+    "url": "https://cairn.example.com/projects/3/todos/412",
+    "title": "Verify SSL renewal runbook"
+  },
+  "project": {
+    "app": "cairn",
+    "instance_id": "inst_01JF8Z3K4M5N6P7Q8R9S0T1V2W",
+    "type": "project",
+    "id": "3",
+    "url": "https://cairn.example.com/projects/3",
+    "title": "Website rebuild"
+  },
+  "external_ref": {
+    "app": "techat",
+    "instance_id": "inst_01JF8Z7T6U5V4W3X2Y1Z0A9B8C",
+    "type": "thread",
+    "id": "thr_201",
+    "url": "https://chat.example.com/rooms/14/threads/thr_201",
+    "title": "Launch readiness checklist"
+  },
+  "visible_to_clients": false
+}

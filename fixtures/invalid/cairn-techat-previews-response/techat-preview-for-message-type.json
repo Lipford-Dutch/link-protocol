@@ -1,0 +1,19 @@
+{
+  "protocol": "link/v1",
+  "cache_seconds": 300,
+  "previews": [
+    {
+      "ref": {
+        "type": "message",
+        "id": "msg_904"
+      },
+      "preview": {
+        "type": "message",
+        "id": "msg_904",
+        "url": "https://chat.example.com/rooms/14/messages/msg_904",
+        "title": "Safari checkout timeout",
+        "updated_at": "2026-12-28T17:40:00Z"
+      }
+    }
+  ]
+}

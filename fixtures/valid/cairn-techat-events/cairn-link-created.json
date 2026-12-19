@@ -1,0 +1,33 @@
+{
+  "protocol": "link/v1",
+  "id": "evt_01JF91A0000000000000000007",
+  "type": "link.created",
+  "occurred_at": "2026-12-28T10:00:00Z",
+  "source": {
+    "app": "cairn",
+    "instance_id": "inst_01JF8Z3K4M5N6P7Q8R9S0T1V2W"
+  },
+  "subject": {
+    "app": "cairn",
+    "type": "project",
+    "id": "3",
+    "url": "https://cairn.example.com/projects/3",
+    "title": "Website rebuild"
+  },
+  "actor": {
+    "kind": "person",
+    "name": "Sam Rivera"
+  },
+  "links": [
+    {
+      "app": "techat",
+      "instance_id": "inst_01JF8Z7T6U5V4W3X2Y1Z0A9B8C",
+      "type": "room",
+      "id": "14",
+      "url": "https://chat.example.com/rooms/14",
+      "title": "Website rebuild"
+    }
+  ],
+  "cause": null,
+  "data": {}
+}

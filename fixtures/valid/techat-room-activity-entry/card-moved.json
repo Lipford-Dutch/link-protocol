@@ -1,0 +1,10 @@
+{
+  "kind": "activity_summary",
+  "system_entry": true,
+  "source_app": "cairn",
+  "room_id": "14",
+  "body": "Cairn: Card 'Fix checkout timeout on Safari' moved from Triage to In progress",
+  "url": "https://cairn.example.com/projects/3/cards/88",
+  "occurred_at": "2026-12-28T17:35:00Z",
+  "link_event_id": "evt_01JF91A0000000000000000002"
+}

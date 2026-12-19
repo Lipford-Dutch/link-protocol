@@ -4,7 +4,7 @@ Shared specification, JSON Schemas, and test vectors for opt-in cross-app integr
 
 This repository has no runtime code. Each app implements Link v1 itself and tests against the files here, so every app works from the same machine-checked contract.
 
-- **[SPEC.md](SPEC.md)**: the protocol. Covers core invariants, discovery, pairing, the connection lifecycle, previews, signed events with a pull feed, scopes, errors, and the `rapport <-> cairn` profile.
+- **[SPEC.md](SPEC.md)**: the protocol. Covers core invariants, discovery, pairing, the connection lifecycle, previews, signed events with a pull feed, scopes, errors, and the `rapport <-> cairn` and `cairn <-> techat` profiles.
 - **[schemas/](schemas/)**: JSON Schema draft 2020-12, one file per request, response, and event family. `common.schema.json` holds the shared definitions.
 - **[fixtures/](fixtures/)**: `valid/<schema>/` payloads that must pass and `invalid/<schema>/` payloads that must fail. Each file name says what the fixture tests.
 - **[fixtures/signing/standard-webhooks-vectors.json](fixtures/signing/standard-webhooks-vectors.json)**: Standard Webhooks v1 HMAC vectors. They include the upstream reference vector, the replay-window edges, tampering, secret rotation, and raw-body cases.
@@ -58,7 +58,7 @@ Copy `schemas/` and the `fixtures/` you need into the app's test suite, pinned t
 3. rejects every invalid fixture, and
 4. reproduces every signing vector.
 
-See [SPEC.md §12](SPEC.md#12-conformance).
+See [SPEC.md §13](SPEC.md#13-conformance).
 
 ## License
 

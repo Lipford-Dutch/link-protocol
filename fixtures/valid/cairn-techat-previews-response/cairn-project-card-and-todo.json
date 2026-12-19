@@ -1,0 +1,63 @@
+{
+  "protocol": "link/v1",
+  "cache_seconds": 300,
+  "previews": [
+    {
+      "ref": {
+        "url": "https://cairn.example.com/projects/3"
+      },
+      "preview": {
+        "type": "project",
+        "id": "3",
+        "url": "https://cairn.example.com/projects/3",
+        "title": "Website rebuild",
+        "status": "Active",
+        "subtitle": "Acme Corp",
+        "progress": {
+          "done": 12,
+          "total": 18
+        },
+        "updated_at": "2026-12-28T17:30:00Z"
+      }
+    },
+    {
+      "ref": {
+        "type": "card",
+        "id": "88"
+      },
+      "preview": {
+        "type": "card",
+        "id": "88",
+        "url": "https://cairn.example.com/projects/3/cards/88",
+        "title": "Fix checkout timeout on Safari",
+        "status": "In progress",
+        "progress": {
+          "done": 2,
+          "total": 5
+        },
+        "updated_at": "2026-12-28T17:35:00Z"
+      }
+    },
+    {
+      "ref": {
+        "type": "todo",
+        "id": "412"
+      },
+      "preview": {
+        "type": "todo",
+        "id": "412",
+        "url": "https://cairn.example.com/projects/3/todos/412",
+        "title": "Verify SSL renewal runbook",
+        "status": "Open",
+        "subtitle": "Launch checklist",
+        "updated_at": "2026-12-28T16:10:00Z"
+      }
+    },
+    {
+      "ref": {
+        "url": "https://cairn.example.com/projects/999"
+      },
+      "preview": null
+    }
+  ]
+}
