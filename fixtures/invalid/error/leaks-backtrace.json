@@ -1,0 +1,9 @@
+{
+  "error": {
+    "code": "internal_error",
+    "message": "boom",
+    "backtrace": [
+      "app/models/x.rb:1"
+    ]
+  }
+}

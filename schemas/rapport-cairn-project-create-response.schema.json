@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lipford-Dutch/link-protocol/main/schemas/rapport-cairn-project-create-response.schema.json",
+  "title": "cairn -> rapport: project started",
+  "description": "Cairn's 201 (created) or 200 (idempotent replay of the same Idempotency-Key) response to a project-create request.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "created", "project", "external_ref"],
+  "properties": {
+    "protocol": { "$ref": "common.schema.json#/$defs/protocol" },
+    "created": {
+      "description": "false when this is a replay and the project already existed.",
+      "type": "boolean"
+    },
+    "project": {
+      "allOf": [
+        { "$ref": "common.schema.json#/$defs/record_ref" },
+        {
+          "required": ["title"],
+          "properties": {
+            "app": { "const": "cairn" },
+            "type": { "const": "project" }
+          }
+        }
+      ]
+    },
+    "external_ref": {
+      "allOf": [
+        { "$ref": "common.schema.json#/$defs/record_ref" },
+        {
+          "properties": {
+            "app": { "const": "rapport" },
+            "type": { "const": "deal" }
+          }
+        }
+      ]
+    },
+    "skipped_member_emails": {
+      "description": "Requested emails that matched no active Cairn person. Never reveals whether a matching agent or client account exists.",
+      "type": "array",
+      "maxItems": 50,
+      "items": { "type": "string", "maxLength": 254 }
+    }
+  }
+}

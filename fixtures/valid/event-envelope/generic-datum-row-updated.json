@@ -1,0 +1,25 @@
+{
+  "protocol": "link/v1",
+  "id": "evt_01JF90C0000000000000000001",
+  "type": "row.updated",
+  "occurred_at": "2026-12-19T15:00:00Z",
+  "source": {
+    "app": "datum",
+    "instance_id": "inst_01JF90DATUM00000000000000"
+  },
+  "subject": {
+    "app": "datum",
+    "type": "row",
+    "id": "r_77",
+    "url": "https://datum.example.com/tables/4/rows/r_77"
+  },
+  "actor": {
+    "kind": "system",
+    "name": "Datum rule"
+  },
+  "links": [],
+  "cause": "evt_01JF90B0000000000000000001",
+  "data": {
+    "fields_changed": 2
+  }
+}

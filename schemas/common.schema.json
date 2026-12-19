@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lipford-Dutch/link-protocol/main/schemas/common.schema.json",
+  "title": "Link v1 shared definitions",
+  "description": "Reusable definitions referenced by every other Link v1 schema. Not a payload on its own.",
+  "$defs": {
+    "protocol": {
+      "description": "Protocol marker carried by every Link v1 document.",
+      "const": "link/v1"
+    },
+    "app": {
+      "description": "Lowercase app slug, e.g. rapport, cairn, datum, techat, penciled, onq.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]{1,31}$"
+    },
+    "semver": {
+      "description": "The app's own release version (SemVer 2.0).",
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.+-]+)?$"
+    },
+    "instance_id": {
+      "description": "Opaque, non-sensitive install identifier generated once per install (recommended: inst_ + ULID). Survives restores; never derived from hostnames, emails or workspace names.",
+      "type": "string",
+      "pattern": "^inst_[0-9A-Za-z]{16,40}$"
+    },
+    "connection_id": {
+      "description": "A connection's id, local to the app that reports it.",
+      "type": "string",
+      "pattern": "^conn_[0-9A-Za-z]{10,64}$"
+    },
+    "origin": {
+      "description": "Browser-facing origin: scheme, host and optional port only. No path, query, fragment, userinfo or trailing slash. https is required except for loopback development hosts.",
+      "type": "string",
+      "maxLength": 255,
+      "pattern": "^(?:https://[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*(?::[0-9]{1,5})?|http://(?:localhost|127\\.0\\.0\\.1|\\[::1\\])(?::[0-9]{1,5})?)$"
+    },
+    "server_origin": {
+      "description": "Optional server-to-server origin (Docker network, LAN, Tailscale). Origin-only. http is allowed by the schema but a receiver MUST refuse it unless the owner approved private addresses (allow_private) on that connection.",
+      "type": "string",
+      "maxLength": 255,
+      "pattern": "^https?://(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*|\\[[0-9a-f:.]+\\])(?::[0-9]{1,5})?$"
+    },
+    "path": {
+      "description": "Origin-relative path. Must start with a single slash.",
+      "type": "string",
+      "maxLength": 255,
+      "pattern": "^/(?!/)[A-Za-z0-9._~/-]*$"
+    },
+    "url": {
+      "description": "Absolute http(s) URL of a record. Its origin MUST equal the owning app's origin as exchanged at pairing.",
+      "type": "string",
+      "maxLength": 2048,
+      "pattern": "^https?://[^\\s/?#@]+(?:/[^\\s]*)?$"
+    },
+    "timestamp": {
+      "description": "RFC 3339 UTC timestamp with a Z suffix.",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]{1,6})?Z$"
+    },
+    "scope": {
+      "description": "A permission granted on a connection, resource:access.",
+      "type": "string",
+      "pattern": "^[a-z][a-z_]{1,31}:(?:read|write)$"
+    },
+    "scopes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/scope" },
+      "uniqueItems": true,
+      "maxItems": 32
+    },
+    "token": {
+      "description": "Link bearer token: ldlink_ + 32-64 base58 characters. Shown once; the issuer stores only its SHA-256 digest.",
+      "type": "string",
+      "pattern": "^ldlink_[1-9A-HJ-NP-Za-km-z]{32,64}$"
+    },
+    "pairing_code": {
+      "description": "One-use pairing code: ldpair_ + 16-32 base58 characters, valid for 10 minutes.",
+      "type": "string",
+      "pattern": "^ldpair_[1-9A-HJ-NP-Za-km-z]{16,32}$"
+    },
+    "signing_secret": {
+      "description": "Standard Webhooks secret: whsec_ + base64 of 24-64 random bytes.",
+      "type": "string",
+      "pattern": "^whsec_[A-Za-z0-9+/]{32,88}={0,2}$"
+    },
+    "event_id": {
+      "description": "Globally unique event id (recommended evt_ + ULID). Equal to the webhook-id header on push. Never a bare database sequence.",
+      "type": "string",
+      "pattern": "^evt_[0-9A-Za-z_-]{8,80}$"
+    },
+    "event_type": {
+      "description": "Dotted, lowercase event name such as deal.won or todo_list.completed.",
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)+$"
+    },
+    "cursor": {
+      "description": "Opaque, URL-safe pull-feed cursor.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9._~-]+$"
+    },
+    "record_type": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,31}$"
+    },
+    "record_id": {
+      "description": "Record ids are always strings, even when numeric.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}$"
+    },
+    "plain_text": {
+      "description": "Single-line plain text (no control characters). Receivers render it as text, never as HTML or Markdown.",
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^[^\\u0000-\\u001f\\u007f]*$"
+    },
+    "record_ref": {
+      "description": "A pointer to one record in one app.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["app", "type", "id", "url"],
+      "properties": {
+        "app": { "$ref": "#/$defs/app" },
+        "instance_id": { "$ref": "#/$defs/instance_id" },
+        "type": { "$ref": "#/$defs/record_type" },
+        "id": { "$ref": "#/$defs/record_id" },
+        "url": { "$ref": "#/$defs/url" },
+        "title": { "$ref": "#/$defs/plain_text" }
+      }
+    },
+    "progress": {
+      "description": "Completion counts; done never exceeds total.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["done", "total"],
+      "properties": {
+        "done": { "type": "integer", "minimum": 0 },
+        "total": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "peer_identity": {
+      "description": "How one app describes itself to its peer at pairing time.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["app", "version", "instance_id", "origin", "receives_push"],
+      "properties": {
+        "app": { "$ref": "#/$defs/app" },
+        "version": { "$ref": "#/$defs/semver" },
+        "instance_id": { "$ref": "#/$defs/instance_id" },
+        "origin": { "$ref": "#/$defs/origin" },
+        "server_origin": { "$ref": "#/$defs/server_origin" },
+        "receives_push": {
+          "description": "true when this app can be reached at POST /api/link/v1/events; false means the peer must use the pull feed.",
+          "type": "boolean"
+        }
+      }
+    },
+    "credentials": {
+      "description": "Credentials the sender issues for its own inbound direction: the bearer token the peer presents when calling the sender, and the secret the peer signs pushed events with.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["token", "signing_secret"],
+      "properties": {
+        "token": { "$ref": "#/$defs/token" },
+        "signing_secret": { "$ref": "#/$defs/signing_secret" }
+      }
+    }
+  }
+}

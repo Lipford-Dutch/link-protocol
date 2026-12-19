@@ -1,0 +1,34 @@
+{
+  "protocol": "link/v1",
+  "id": "evt_01JF90B0000000000000000006",
+  "type": "link.created",
+  "occurred_at": "2026-12-19T15:01:00Z",
+  "source": {
+    "app": "rapport",
+    "instance_id": "inst_01JF8Z9A8B7C6D5E4F3G2H1J0K"
+  },
+  "subject": {
+    "app": "rapport",
+    "instance_id": "inst_01JF8Z9A8B7C6D5E4F3G2H1J0K",
+    "type": "deal",
+    "id": "42",
+    "url": "https://crm.example.com/deals/42",
+    "title": "Website rebuild"
+  },
+  "actor": {
+    "kind": "person",
+    "name": "Sam Rivera"
+  },
+  "links": [
+    {
+      "app": "cairn",
+      "type": "card",
+      "id": "88",
+      "url": "https://cairn.example.com/projects/3/cards/88"
+    }
+  ],
+  "cause": null,
+  "data": {
+    "note": "hi"
+  }
+}

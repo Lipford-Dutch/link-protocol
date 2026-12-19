@@ -1,0 +1,48 @@
+{
+  "protocol": "link/v1",
+  "id": "42",
+  "type": "todo_list.completed",
+  "occurred_at": "2026-12-28T17:30:00Z",
+  "source": {
+    "app": "cairn",
+    "instance_id": "inst_01JF8Z3K4M5N6P7Q8R9S0T1V2W"
+  },
+  "subject": {
+    "app": "cairn",
+    "type": "todo_list",
+    "id": "31",
+    "url": "https://cairn.example.com/projects/3/todo_lists/31",
+    "title": "Launch checklist"
+  },
+  "actor": {
+    "kind": "person",
+    "name": "Sam Rivera"
+  },
+  "links": [
+    {
+      "app": "rapport",
+      "instance_id": "inst_01JF8Z9A8B7C6D5E4F3G2H1J0K",
+      "type": "deal",
+      "id": "42",
+      "url": "https://crm.example.com/deals/42",
+      "title": "Website rebuild"
+    }
+  ],
+  "cause": null,
+  "data": {
+    "project": {
+      "id": "3",
+      "name": "Website rebuild",
+      "url": "https://cairn.example.com/projects/3"
+    },
+    "todo_list": {
+      "id": "31",
+      "name": "Launch checklist",
+      "url": "https://cairn.example.com/projects/3/todo_lists/31"
+    },
+    "progress": {
+      "done": 12,
+      "total": 18
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "protocol": "link/v1",
+  "code": "ldpair_wv3h2if5n4TD4XLS2Rf9oJ",
+  "peer": {
+    "app": "rapport",
+    "version": "0.3.0",
+    "instance_id": "inst_01JF8Z9A8B7C6D5E4F3G2H1J0K",
+    "origin": "https://crm.example.com/app",
+    "server_origin": "http://100.101.102.103:3001",
+    "receives_push": true
+  },
+  "credentials": {
+    "token": "ldlink_ePxfnaZMbBkgyCEQXBWYcf8MZCsvRJFWupLzQe8FYFr",
+    "signing_secret": "whsec_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8="
+  },
+  "scopes": [
+    "previews:read",
+    "events:read",
+    "events:write"
+  ]
+}

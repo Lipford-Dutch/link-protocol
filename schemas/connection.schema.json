@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lipford-Dutch/link-protocol/main/schemas/connection.schema.json",
+  "title": "GET / DELETE /api/link/v1/connection response",
+  "description": "The responder's view of the connection the calling token belongs to. DELETE returns the same document with status revoked.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "id", "status", "status_reason", "local", "peer", "scopes", "created_at", "updated_at"],
+  "properties": {
+    "protocol": { "$ref": "common.schema.json#/$defs/protocol" },
+    "id": { "$ref": "common.schema.json#/$defs/connection_id" },
+    "status": { "enum": ["active", "paused", "revoked"] },
+    "status_reason": {
+      "description": "Why the connection is not active. null while active.",
+      "enum": [null, "restore", "owner", "delivery_failures", "peer_revoked"]
+    },
+    "local": {
+      "description": "The responding app.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["app", "version", "instance_id"],
+      "properties": {
+        "app": { "$ref": "common.schema.json#/$defs/app" },
+        "version": { "$ref": "common.schema.json#/$defs/semver" },
+        "instance_id": { "$ref": "common.schema.json#/$defs/instance_id" }
+      }
+    },
+    "peer": {
+      "description": "The calling app, as the responder recorded it at pairing.",
+      "$ref": "common.schema.json#/$defs/peer_identity"
+    },
+    "scopes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["granted_to_peer", "granted_by_peer"],
+      "properties": {
+        "granted_to_peer": { "$ref": "common.schema.json#/$defs/scopes" },
+        "granted_by_peer": { "$ref": "common.schema.json#/$defs/scopes" }
+      }
+    },
+    "created_at": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "updated_at": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "paused_at": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "revoked_at": { "$ref": "common.schema.json#/$defs/timestamp" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "active" } } },
+      "then": {
+        "properties": { "status_reason": { "const": null } },
+        "not": { "anyOf": [ { "required": ["paused_at"] }, { "required": ["revoked_at"] } ] }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "const": "paused" } } },
+      "then": {
+        "required": ["paused_at"],
+        "properties": { "status_reason": { "enum": ["restore", "owner", "delivery_failures"] } },
+        "not": { "required": ["revoked_at"] }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "const": "revoked" } } },
+      "then": {
+        "required": ["revoked_at"],
+        "properties": { "status_reason": { "enum": ["owner", "peer_revoked"] } }
+      }
+    }
+  ]
+}

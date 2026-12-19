@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lipford-Dutch/link-protocol/main/schemas/pair-request.schema.json",
+  "title": "POST /api/link/v1/pair request",
+  "description": "Sent by the initiator (the app whose owner pasted the code) to the issuer (the app that minted the code). Unauthenticated apart from the one-use code.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "code", "peer", "credentials", "scopes"],
+  "properties": {
+    "protocol": { "$ref": "common.schema.json#/$defs/protocol" },
+    "code": { "$ref": "common.schema.json#/$defs/pairing_code" },
+    "peer": {
+      "description": "The initiator's identity.",
+      "$ref": "common.schema.json#/$defs/peer_identity"
+    },
+    "credentials": {
+      "description": "Issued by the initiator for the issuer -> initiator direction. The issuer stores both encrypted at rest (outgoing).",
+      "$ref": "common.schema.json#/$defs/credentials"
+    },
+    "scopes": {
+      "description": "What the initiator's owner grants the issuer on the initiator. May be empty.",
+      "$ref": "common.schema.json#/$defs/scopes"
+    }
+  }
+}

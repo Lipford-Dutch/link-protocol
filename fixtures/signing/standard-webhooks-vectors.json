@@ -1,0 +1,282 @@
+{
+  "spec": "Standard Webhooks 1.0 (https://www.standardwebhooks.com/), symmetric v1 signatures",
+  "algorithm": "signature = 'v1,' + base64(HMAC-SHA256(base64decode(secret without 'whsec_'), webhook-id + '.' + webhook-timestamp + '.' + raw_body))",
+  "tolerance_seconds": 300,
+  "notes": [
+    "These secrets are published test values. Never use them in an install.",
+    "expected_signature is the correct signature for (secret, webhook-id, webhook-timestamp, body). headers.webhook-signature is what arrived on the wire.",
+    "now is the receiver's clock (Unix seconds) when verifying. expect.reason uses Link v1 error codes."
+  ],
+  "vectors": [
+    {
+      "name": "standard-webhooks-reference",
+      "description": "The example from the Standard Webhooks spec and reference libraries (note the space in the body: bytes are signed exactly as sent).",
+      "secret": "whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw",
+      "headers": {
+        "webhook-id": "msg_p5jXN8AQM9LWM0D4loKWxJek",
+        "webhook-timestamp": "1614265330",
+        "webhook-signature": "v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE="
+      },
+      "body": "{\"test\": 2432232314}",
+      "now": 1614265330,
+      "expected_signature": "v1,g0hM9SsE+OTPJTGt/tmIKtSyZlE3uFJELVlNIOLJ1OE=",
+      "expect": {
+        "valid": true,
+        "reason": null
+      },
+      "body_schema": null
+    },
+    {
+      "name": "cairn-todo-list-completed",
+      "description": "Cairn pushes a milestone to Rapport.",
+      "secret": "whsec_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "headers": {
+        "webhook-id": "evt_01JF90A0000000000000000002",
+        "webhook-timestamp": "1798479000",
+        "webhook-signature": "v1,IA3SymuelwJhcBNa81G/jE27PzsR/FOgK4kUtmL8xEY="
+      },
+      "body": "{\"protocol\":\"link/v1\",\"id\":\"evt_01JF90A0000000000000000002\",\"type\":\"todo_list.completed\",\"occurred_at\":\"2026-12-28T17:30:00Z\",\"source\":{\"app\":\"cairn\",\"instance_id\":\"inst_01JF8Z3K4M5N6P7Q8R9S0T1V2W\"},\"subject\":{\"app\":\"cairn\",\"type\":\"todo_list\",\"id\":\"31\",\"url\":\"https://cairn.example.com/projects/3/todo_lists/31\",\"title\":\"Launch checklist\"},\"actor\":{\"kind\":\"person\",\"name\":\"Sam Rivera\"},\"links\":[{\"app\":\"rapport\",\"instance_id\":\"inst_01JF8Z9A8B7C6D5E4F3G2H1J0K\",\"type\":\"deal\",\"id\":\"42\",\"url\":\"https://crm.example.com/deals/42\",\"title\":\"Website rebuild\"}],\"cause\":null,\"data\":{\"project\":{\"id\":\"3\",\"name\":\"Website rebuild\",\"url\":\"https://cairn.example.com/projects/3\"},\"todo_list\":{\"id\":\"31\",\"name\":\"Launch checklist\",\"url\":\"https://cairn.example.com/projects/3/todo_lists/31\"},\"progress\":{\"done\":12,\"total\":18}}}",
+      "now": 1798479002,
+      "expected_signature": "v1,IA3SymuelwJhcBNa81G/jE27PzsR/FOgK4kUtmL8xEY=",
+      "expect": {
+        "valid": true,
+        "reason": null
+      },
+      "body_schema": "rapport-cairn-events"
+    },
+    {
+      "name": "rapport-deal-won",
+      "description": "Rapport pushes deal.won to Cairn (different direction, different secret).",
+      "secret": "whsec_ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8=",
+      "headers": {
+        "webhook-id": "evt_01JF90B0000000000000000001",
+        "webhook-timestamp": "1798479000",
+        "webhook-signature": "v1,K+XjVwAmR5ROiROgoucMJfo3vlnEyBYQ4ZOsrCYOIkg="
+      },
+      "body": "{\"protocol\":\"link/v1\",\"id\":\"evt_01JF90B0000000000000000001\",\"type\":\"deal.won\",\"occurred_at\":\"2026-12-19T15:00:00Z\",\"source\":{\"app\":\"rapport\",\"instance_id\":\"inst_01JF8Z9A8B7C6D5E4F3G2H1J0K\"},\"subject\":{\"app\":\"rapport\",\"instance_id\":\"inst_01JF8Z9A8B7C6D5E4F3G2H1J0K\",\"type\":\"deal\",\"id\":\"42\",\"url\":\"https://crm.example.com/deals/42\",\"title\":\"Website rebuild\"},\"actor\":{\"kind\":\"person\",\"name\":\"Sam Rivera\"},\"links\":[{\"app\":\"cairn\",\"instance_id\":\"inst_01JF8Z3K4M5N6P7Q8R9S0T1V2W\",\"type\":\"project\",\"id\":\"3\",\"url\":\"https://cairn.example.com/projects/3\",\"title\":\"Website rebuild\"}],\"cause\":null,\"data\":{\"deal\":{\"id\":\"42\",\"title\":\"Website rebuild\",\"url\":\"https://crm.example.com/deals/42\",\"stage\":\"Won\"},\"company\":{\"id\":\"9\",\"name\":\"Acme Corp\",\"url\":\"https://crm.example.com/companies/9\"},\"won_at\":\"2026-12-19T15:00:00Z\"}}",
+      "now": 1798479000,
+      "expected_signature": "v1,K+XjVwAmR5ROiROgoucMJfo3vlnEyBYQ4ZOsrCYOIkg=",
+      "expect": {
+        "valid": true,
+        "reason": null
+      },
+      "body_schema": "rapport-cairn-events"
+    },
+    {
+      "name": "unicode-body",
+      "description": "Non-ASCII titles are signed as their UTF-8 bytes.",
+      "secret": "whsec_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "headers": {
+        "webhook-id": "evt_01JF90A0000000000000000009",
+        "webhook-timestamp": "1798479000",
+        "webhook-signature": "v1,LPgSwf1s3dcEnko2wxEV6G29Qz2wMV+mOIx0yPJdhlc="
+      },
+      "body": "{\"protocol\":\"link/v1\",\"id\":\"evt_01JF90A0000000000000000009\",\"type\":\"project.created\",\"occurred_at\":\"2026-12-19T15:05:00Z\",\"source\":{\"app\":\"cairn\",\"instance_id\":\"inst_01JF8Z3K4M5N6P7Q8R9S0T1V2W\"},\"subject\":{\"app\":\"cairn\",\"instance_id\":\"inst_01JF8Z3K4M5N6P7Q8R9S0T1V2W\",\"type\":\"project\",\"id\":\"3\",\"url\":\"https://cairn.example.com/projects/3\",\"title\":\"Website rebuild\"},\"actor\":{\"kind\":\"person\",\"name\":\"Sam Rivera\"},\"links\":[{\"app\":\"rapport\",\"instance_id\":\"inst_01JF8Z9A8B7C6D5E4F3G2H1J0K\",\"type\":\"deal\",\"id\":\"42\",\"url\":\"https://crm.example.com/deals/42\",\"title\":\"Website rebuild\"}],\"cause\":null,\"data\":{\"project\":{\"id\":\"3\",\"name\":\"Café façade — phase 2\",\"url\":\"https://cairn.example.com/projects/3\"},\"template\":null}}",
+      "now": 1798479000,
+      "expected_signature": "v1,LPgSwf1s3dcEnko2wxEV6G29Qz2wMV+mOIx0yPJdhlc=",
+      "expect": {
+        "valid": true,
+        "reason": null
+      },
+      "body_schema": "rapport-cairn-events"
+    },
+    {
+      "name": "edge-of-window-past",
+      "description": "Exactly 300 seconds old is still accepted.",
+      "secret": "whsec_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "headers": {
+        "webhook-id": "evt_01JF90A0000000000000000002",
+        "webhook-timestamp": "1798479000",
+        "webhook-signature": "v1,IA3SymuelwJhcBNa81G/jE27PzsR/FOgK4kUtmL8xEY="
+      },
+      "body": "{\"protocol\":\"link/v1\",\"id\":\"evt_01JF90A0000000000000000002\",\"type\":\"todo_list.completed\",\"occurred_at\":\"2026-12-28T17:30:00Z\",\"source\":{\"app\":\"cairn\",\"instance_id\":\"inst_01JF8Z3K4M5N6P7Q8R9S0T1V2W\"},\"subject\":{\"app\":\"cairn\",\"type\":\"todo_list\",\"id\":\"31\",\"url\":\"https://cairn.example.com/projects/3/todo_lists/31\",\"title\":\"Launch checklist\"},\"actor\":{\"kind\":\"person\",\"name\":\"Sam Rivera\"},\"links\":[{\"app\":\"rapport\",\"instance_id\":\"inst_01JF8Z9A8B7C6D5E4F3G2H1J0K\",\"type\":\"deal\",\"id\":\"42\",\"url\":\"https://crm.example.com/deals/42\",\"title\":\"Website rebuild\"}],\"cause\":null,\"data\":{\"project\":{\"id\":\"3\",\"name\":\"Website rebuild\",\"url\":\"https://cairn.example.com/projects/3\"},\"todo_list\":{\"id\":\"31\",\"name\":\"Launch checklist\",\"url\":\"https://cairn.example.com/projects/3/todo_lists/31\"},\"progress\":{\"done\":12,\"total\":18}}}",
+      "now": 1798479300,
+      "expected_signature": "v1,IA3SymuelwJhcBNa81G/jE27PzsR/FOgK4kUtmL8xEY=",
+      "expect": {
+        "valid": true,
+        "reason": null
+      },
+      "body_schema": null
+    },
+    {
+      "name": "edge-of-window-future",
+      "description": "Exactly 300 seconds in the future is still accepted.",
+      "secret": "whsec_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "headers": {
+        "webhook-id": "evt_01JF90A0000000000000000002",
+        "webhook-timestamp": "1798479000",
+        "webhook-signature": "v1,IA3SymuelwJhcBNa81G/jE27PzsR/FOgK4kUtmL8xEY="
+      },
+      "body": "{\"protocol\":\"link/v1\",\"id\":\"evt_01JF90A0000000000000000002\",\"type\":\"todo_list.completed\",\"occurred_at\":\"2026-12-28T17:30:00Z\",\"source\":{\"app\":\"cairn\",\"instance_id\":\"inst_01JF8Z3K4M5N6P7Q8R9S0T1V2W\"},\"subject\":{\"app\":\"cairn\",\"type\":\"todo_list\",\"id\":\"31\",\"url\":\"https://cairn.example.com/projects/3/todo_lists/31\",\"title\":\"Launch checklist\"},\"actor\":{\"kind\":\"person\",\"name\":\"Sam Rivera\"},\"links\":[{\"app\":\"rapport\",\"instance_id\":\"inst_01JF8Z9A8B7C6D5E4F3G2H1J0K\",\"type\":\"deal\",\"id\":\"42\",\"url\":\"https://crm.example.com/deals/42\",\"title\":\"Website rebuild\"}],\"cause\":null,\"data\":{\"project\":{\"id\":\"3\",\"name\":\"Website rebuild\",\"url\":\"https://cairn.example.com/projects/3\"},\"todo_list\":{\"id\":\"31\",\"name\":\"Launch checklist\",\"url\":\"https://cairn.example.com/projects/3/todo_lists/31\"},\"progress\":{\"done\":12,\"total\":18}}}",
+      "now": 1798478700,
+      "expected_signature": "v1,IA3SymuelwJhcBNa81G/jE27PzsR/FOgK4kUtmL8xEY=",
+      "expect": {
+        "valid": true,
+        "reason": null
+      },
+      "body_schema": null
+    },
+    {
+      "name": "replay-too-old",
+      "description": "301 seconds old: rejected before the signature is checked.",
+      "secret": "whsec_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "headers": {
+        "webhook-id": "evt_01JF90A0000000000000000002",
+        "webhook-timestamp": "1798479000",
+        "webhook-signature": "v1,IA3SymuelwJhcBNa81G/jE27PzsR/FOgK4kUtmL8xEY="
+      },
+      "body": "{\"protocol\":\"link/v1\",\"id\":\"evt_01JF90A0000000000000000002\",\"type\":\"todo_list.completed\",\"occurred_at\":\"2026-12-28T17:30:00Z\",\"source\":{\"app\":\"cairn\",\"instance_id\":\"inst_01JF8Z3K4M5N6P7Q8R9S0T1V2W\"},\"subject\":{\"app\":\"cairn\",\"type\":\"todo_list\",\"id\":\"31\",\"url\":\"https://cairn.example.com/projects/3/todo_lists/31\",\"title\":\"Launch checklist\"},\"actor\":{\"kind\":\"person\",\"name\":\"Sam Rivera\"},\"links\":[{\"app\":\"rapport\",\"instance_id\":\"inst_01JF8Z9A8B7C6D5E4F3G2H1J0K\",\"type\":\"deal\",\"id\":\"42\",\"url\":\"https://crm.example.com/deals/42\",\"title\":\"Website rebuild\"}],\"cause\":null,\"data\":{\"project\":{\"id\":\"3\",\"name\":\"Website rebuild\",\"url\":\"https://cairn.example.com/projects/3\"},\"todo_list\":{\"id\":\"31\",\"name\":\"Launch checklist\",\"url\":\"https://cairn.example.com/projects/3/todo_lists/31\"},\"progress\":{\"done\":12,\"total\":18}}}",
+      "now": 1798479301,
+      "expected_signature": "v1,IA3SymuelwJhcBNa81G/jE27PzsR/FOgK4kUtmL8xEY=",
+      "expect": {
+        "valid": false,
+        "reason": "timestamp_out_of_window"
+      },
+      "body_schema": null
+    },
+    {
+      "name": "timestamp-too-far-future",
+      "description": "301 seconds ahead: rejected.",
+      "secret": "whsec_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "headers": {
+        "webhook-id": "evt_01JF90A0000000000000000002",
+        "webhook-timestamp": "1798479000",
+        "webhook-signature": "v1,IA3SymuelwJhcBNa81G/jE27PzsR/FOgK4kUtmL8xEY="
+      },
+      "body": "{\"protocol\":\"link/v1\",\"id\":\"evt_01JF90A0000000000000000002\",\"type\":\"todo_list.completed\",\"occurred_at\":\"2026-12-28T17:30:00Z\",\"source\":{\"app\":\"cairn\",\"instance_id\":\"inst_01JF8Z3K4M5N6P7Q8R9S0T1V2W\"},\"subject\":{\"app\":\"cairn\",\"type\":\"todo_list\",\"id\":\"31\",\"url\":\"https://cairn.example.com/projects/3/todo_lists/31\",\"title\":\"Launch checklist\"},\"actor\":{\"kind\":\"person\",\"name\":\"Sam Rivera\"},\"links\":[{\"app\":\"rapport\",\"instance_id\":\"inst_01JF8Z9A8B7C6D5E4F3G2H1J0K\",\"type\":\"deal\",\"id\":\"42\",\"url\":\"https://crm.example.com/deals/42\",\"title\":\"Website rebuild\"}],\"cause\":null,\"data\":{\"project\":{\"id\":\"3\",\"name\":\"Website rebuild\",\"url\":\"https://cairn.example.com/projects/3\"},\"todo_list\":{\"id\":\"31\",\"name\":\"Launch checklist\",\"url\":\"https://cairn.example.com/projects/3/todo_lists/31\"},\"progress\":{\"done\":12,\"total\":18}}}",
+      "now": 1798478699,
+      "expected_signature": "v1,IA3SymuelwJhcBNa81G/jE27PzsR/FOgK4kUtmL8xEY=",
+      "expect": {
+        "valid": false,
+        "reason": "timestamp_out_of_window"
+      },
+      "body_schema": null
+    },
+    {
+      "name": "tampered-body",
+      "description": "One byte of the body changed after signing.",
+      "secret": "whsec_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "headers": {
+        "webhook-id": "evt_01JF90A0000000000000000002",
+        "webhook-timestamp": "1798479000",
+        "webhook-signature": "v1,IA3SymuelwJhcBNa81G/jE27PzsR/FOgK4kUtmL8xEY="
+      },
+      "body": "{\"protocol\":\"link/v1\",\"id\":\"evt_01JF90A0000000000000000002\",\"type\":\"todo_list.completed\",\"occurred_at\":\"2026-12-28T17:30:00Z\",\"source\":{\"app\":\"cairn\",\"instance_id\":\"inst_01JF8Z3K4M5N6P7Q8R9S0T1V2W\"},\"subject\":{\"app\":\"cairn\",\"type\":\"todo_list\",\"id\":\"31\",\"url\":\"https://cairn.example.com/projects/3/todo_lists/31\",\"title\":\"Launch checklist\"},\"actor\":{\"kind\":\"person\",\"name\":\"Sam Rivera\"},\"links\":[{\"app\":\"rapport\",\"instance_id\":\"inst_01JF8Z9A8B7C6D5E4F3G2H1J0K\",\"type\":\"deal\",\"id\":\"42\",\"url\":\"https://crm.example.com/deals/42\",\"title\":\"Website rebuild\"}],\"cause\":null,\"data\":{\"project\":{\"id\":\"3\",\"name\":\"Website rebuild\",\"url\":\"https://cairn.example.com/projects/3\"},\"todo_list\":{\"id\":\"31\",\"name\":\"Launch checklist\",\"url\":\"https://cairn.example.com/projects/3/todo_lists/31\"},\"progress\":{\"done\":13,\"total\":18}}}",
+      "now": 1798479000,
+      "expected_signature": "v1,Oo8p4cjL5gsyz7eXjAXIA6voAuLs6g4xcO1sf03H1yQ=",
+      "expect": {
+        "valid": false,
+        "reason": "signature_invalid"
+      },
+      "body_schema": null
+    },
+    {
+      "name": "reserialized-body",
+      "description": "Pretty-printing the JSON before verifying breaks the signature: verify the raw bytes.",
+      "secret": "whsec_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "headers": {
+        "webhook-id": "evt_01JF90B0000000000000000001",
+        "webhook-timestamp": "1798479000",
+        "webhook-signature": "v1,T6nJmrsAQfnT0e5+kATD03ebtDdDq+ewpfkgj2sGyWY="
+      },
+      "body": "{\n  \"protocol\": \"link/v1\",\n  \"id\": \"evt_01JF90B0000000000000000001\",\n  \"type\": \"deal.won\",\n  \"occurred_at\": \"2026-12-19T15:00:00Z\",\n  \"source\": {\n    \"app\": \"rapport\",\n    \"instance_id\": \"inst_01JF8Z9A8B7C6D5E4F3G2H1J0K\"\n  },\n  \"subject\": {\n    \"app\": \"rapport\",\n    \"instance_id\": \"inst_01JF8Z9A8B7C6D5E4F3G2H1J0K\",\n    \"type\": \"deal\",\n    \"id\": \"42\",\n    \"url\": \"https://crm.example.com/deals/42\",\n    \"title\": \"Website rebuild\"\n  },\n  \"actor\": {\n    \"kind\": \"person\",\n    \"name\": \"Sam Rivera\"\n  },\n  \"links\": [\n    {\n      \"app\": \"cairn\",\n      \"instance_id\": \"inst_01JF8Z3K4M5N6P7Q8R9S0T1V2W\",\n      \"type\": \"project\",\n      \"id\": \"3\",\n      \"url\": \"https://cairn.example.com/projects/3\",\n      \"title\": \"Website rebuild\"\n    }\n  ],\n  \"cause\": null,\n  \"data\": {\n    \"deal\": {\n      \"id\": \"42\",\n      \"title\": \"Website rebuild\",\n      \"url\": \"https://crm.example.com/deals/42\",\n      \"stage\": \"Won\"\n    },\n    \"company\": {\n      \"id\": \"9\",\n      \"name\": \"Acme Corp\",\n      \"url\": \"https://crm.example.com/companies/9\"\n    },\n    \"won_at\": \"2026-12-19T15:00:00Z\"\n  }\n}",
+      "now": 1798479000,
+      "expected_signature": "v1,caQflcgecnSQyWOCK9nCDNyoGxESDN/9R4bTozDUHZY=",
+      "expect": {
+        "valid": false,
+        "reason": "signature_invalid"
+      },
+      "body_schema": null
+    },
+    {
+      "name": "wrong-secret",
+      "description": "Signed with the other direction's secret.",
+      "secret": "whsec_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "headers": {
+        "webhook-id": "evt_01JF90B0000000000000000001",
+        "webhook-timestamp": "1798479000",
+        "webhook-signature": "v1,K+XjVwAmR5ROiROgoucMJfo3vlnEyBYQ4ZOsrCYOIkg="
+      },
+      "body": "{\"protocol\":\"link/v1\",\"id\":\"evt_01JF90B0000000000000000001\",\"type\":\"deal.won\",\"occurred_at\":\"2026-12-19T15:00:00Z\",\"source\":{\"app\":\"rapport\",\"instance_id\":\"inst_01JF8Z9A8B7C6D5E4F3G2H1J0K\"},\"subject\":{\"app\":\"rapport\",\"instance_id\":\"inst_01JF8Z9A8B7C6D5E4F3G2H1J0K\",\"type\":\"deal\",\"id\":\"42\",\"url\":\"https://crm.example.com/deals/42\",\"title\":\"Website rebuild\"},\"actor\":{\"kind\":\"person\",\"name\":\"Sam Rivera\"},\"links\":[{\"app\":\"cairn\",\"instance_id\":\"inst_01JF8Z3K4M5N6P7Q8R9S0T1V2W\",\"type\":\"project\",\"id\":\"3\",\"url\":\"https://cairn.example.com/projects/3\",\"title\":\"Website rebuild\"}],\"cause\":null,\"data\":{\"deal\":{\"id\":\"42\",\"title\":\"Website rebuild\",\"url\":\"https://crm.example.com/deals/42\",\"stage\":\"Won\"},\"company\":{\"id\":\"9\",\"name\":\"Acme Corp\",\"url\":\"https://crm.example.com/companies/9\"},\"won_at\":\"2026-12-19T15:00:00Z\"}}",
+      "now": 1798479000,
+      "expected_signature": "v1,T6nJmrsAQfnT0e5+kATD03ebtDdDq+ewpfkgj2sGyWY=",
+      "expect": {
+        "valid": false,
+        "reason": "signature_invalid"
+      },
+      "body_schema": null
+    },
+    {
+      "name": "webhook-id-swapped",
+      "description": "Signature from another delivery id cannot be replayed under a new id.",
+      "secret": "whsec_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "headers": {
+        "webhook-id": "evt_01JF90A0000000000000000099",
+        "webhook-timestamp": "1798479000",
+        "webhook-signature": "v1,IA3SymuelwJhcBNa81G/jE27PzsR/FOgK4kUtmL8xEY="
+      },
+      "body": "{\"protocol\":\"link/v1\",\"id\":\"evt_01JF90A0000000000000000002\",\"type\":\"todo_list.completed\",\"occurred_at\":\"2026-12-28T17:30:00Z\",\"source\":{\"app\":\"cairn\",\"instance_id\":\"inst_01JF8Z3K4M5N6P7Q8R9S0T1V2W\"},\"subject\":{\"app\":\"cairn\",\"type\":\"todo_list\",\"id\":\"31\",\"url\":\"https://cairn.example.com/projects/3/todo_lists/31\",\"title\":\"Launch checklist\"},\"actor\":{\"kind\":\"person\",\"name\":\"Sam Rivera\"},\"links\":[{\"app\":\"rapport\",\"instance_id\":\"inst_01JF8Z9A8B7C6D5E4F3G2H1J0K\",\"type\":\"deal\",\"id\":\"42\",\"url\":\"https://crm.example.com/deals/42\",\"title\":\"Website rebuild\"}],\"cause\":null,\"data\":{\"project\":{\"id\":\"3\",\"name\":\"Website rebuild\",\"url\":\"https://cairn.example.com/projects/3\"},\"todo_list\":{\"id\":\"31\",\"name\":\"Launch checklist\",\"url\":\"https://cairn.example.com/projects/3/todo_lists/31\"},\"progress\":{\"done\":12,\"total\":18}}}",
+      "now": 1798479000,
+      "expected_signature": "v1,sXBO4p3xPouZ8r3Rjvezv3sXOTa34OdUPalAU5wXL7c=",
+      "expect": {
+        "valid": false,
+        "reason": "signature_invalid"
+      },
+      "body_schema": null
+    },
+    {
+      "name": "rotation-second-signature-matches",
+      "description": "During secret rotation the header carries several space-separated signatures; any v1 match is enough.",
+      "secret": "whsec_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "headers": {
+        "webhook-id": "evt_01JF90A0000000000000000002",
+        "webhook-timestamp": "1798479000",
+        "webhook-signature": "v1,TsMwZs+1FKnyyX3XT62lVf6cpsScbBSiMkmHJKBbMIU= v1,IA3SymuelwJhcBNa81G/jE27PzsR/FOgK4kUtmL8xEY="
+      },
+      "body": "{\"protocol\":\"link/v1\",\"id\":\"evt_01JF90A0000000000000000002\",\"type\":\"todo_list.completed\",\"occurred_at\":\"2026-12-28T17:30:00Z\",\"source\":{\"app\":\"cairn\",\"instance_id\":\"inst_01JF8Z3K4M5N6P7Q8R9S0T1V2W\"},\"subject\":{\"app\":\"cairn\",\"type\":\"todo_list\",\"id\":\"31\",\"url\":\"https://cairn.example.com/projects/3/todo_lists/31\",\"title\":\"Launch checklist\"},\"actor\":{\"kind\":\"person\",\"name\":\"Sam Rivera\"},\"links\":[{\"app\":\"rapport\",\"instance_id\":\"inst_01JF8Z9A8B7C6D5E4F3G2H1J0K\",\"type\":\"deal\",\"id\":\"42\",\"url\":\"https://crm.example.com/deals/42\",\"title\":\"Website rebuild\"}],\"cause\":null,\"data\":{\"project\":{\"id\":\"3\",\"name\":\"Website rebuild\",\"url\":\"https://cairn.example.com/projects/3\"},\"todo_list\":{\"id\":\"31\",\"name\":\"Launch checklist\",\"url\":\"https://cairn.example.com/projects/3/todo_lists/31\"},\"progress\":{\"done\":12,\"total\":18}}}",
+      "now": 1798479000,
+      "expected_signature": "v1,IA3SymuelwJhcBNa81G/jE27PzsR/FOgK4kUtmL8xEY=",
+      "expect": {
+        "valid": true,
+        "reason": null
+      },
+      "body_schema": null
+    },
+    {
+      "name": "unknown-version-ignored",
+      "description": "Only v1 entries are considered; a v1a (asymmetric) entry with the right bytes does not count.",
+      "secret": "whsec_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "headers": {
+        "webhook-id": "evt_01JF90A0000000000000000002",
+        "webhook-timestamp": "1798479000",
+        "webhook-signature": "v1a,IA3SymuelwJhcBNa81G/jE27PzsR/FOgK4kUtmL8xEY="
+      },
+      "body": "{\"protocol\":\"link/v1\",\"id\":\"evt_01JF90A0000000000000000002\",\"type\":\"todo_list.completed\",\"occurred_at\":\"2026-12-28T17:30:00Z\",\"source\":{\"app\":\"cairn\",\"instance_id\":\"inst_01JF8Z3K4M5N6P7Q8R9S0T1V2W\"},\"subject\":{\"app\":\"cairn\",\"type\":\"todo_list\",\"id\":\"31\",\"url\":\"https://cairn.example.com/projects/3/todo_lists/31\",\"title\":\"Launch checklist\"},\"actor\":{\"kind\":\"person\",\"name\":\"Sam Rivera\"},\"links\":[{\"app\":\"rapport\",\"instance_id\":\"inst_01JF8Z9A8B7C6D5E4F3G2H1J0K\",\"type\":\"deal\",\"id\":\"42\",\"url\":\"https://crm.example.com/deals/42\",\"title\":\"Website rebuild\"}],\"cause\":null,\"data\":{\"project\":{\"id\":\"3\",\"name\":\"Website rebuild\",\"url\":\"https://cairn.example.com/projects/3\"},\"todo_list\":{\"id\":\"31\",\"name\":\"Launch checklist\",\"url\":\"https://cairn.example.com/projects/3/todo_lists/31\"},\"progress\":{\"done\":12,\"total\":18}}}",
+      "now": 1798479000,
+      "expected_signature": "v1,IA3SymuelwJhcBNa81G/jE27PzsR/FOgK4kUtmL8xEY=",
+      "expect": {
+        "valid": false,
+        "reason": "signature_invalid"
+      },
+      "body_schema": null
+    },
+    {
+      "name": "non-numeric-timestamp",
+      "description": "A timestamp that is not an integer number of seconds is rejected.",
+      "secret": "whsec_AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+      "headers": {
+        "webhook-id": "evt_01JF90A0000000000000000002",
+        "webhook-timestamp": "2026-12-28T17:30:00Z",
+        "webhook-signature": "v1,skpnKrVlI2jw/2fC3M+Nre9JVvwG9VLYZ+kqC3AhXgc="
+      },
+      "body": "{\"protocol\":\"link/v1\",\"id\":\"evt_01JF90A0000000000000000002\",\"type\":\"todo_list.completed\",\"occurred_at\":\"2026-12-28T17:30:00Z\",\"source\":{\"app\":\"cairn\",\"instance_id\":\"inst_01JF8Z3K4M5N6P7Q8R9S0T1V2W\"},\"subject\":{\"app\":\"cairn\",\"type\":\"todo_list\",\"id\":\"31\",\"url\":\"https://cairn.example.com/projects/3/todo_lists/31\",\"title\":\"Launch checklist\"},\"actor\":{\"kind\":\"person\",\"name\":\"Sam Rivera\"},\"links\":[{\"app\":\"rapport\",\"instance_id\":\"inst_01JF8Z9A8B7C6D5E4F3G2H1J0K\",\"type\":\"deal\",\"id\":\"42\",\"url\":\"https://crm.example.com/deals/42\",\"title\":\"Website rebuild\"}],\"cause\":null,\"data\":{\"project\":{\"id\":\"3\",\"name\":\"Website rebuild\",\"url\":\"https://cairn.example.com/projects/3\"},\"todo_list\":{\"id\":\"31\",\"name\":\"Launch checklist\",\"url\":\"https://cairn.example.com/projects/3/todo_lists/31\"},\"progress\":{\"done\":12,\"total\":18}}}",
+      "now": 1798479000,
+      "expected_signature": "v1,skpnKrVlI2jw/2fC3M+Nre9JVvwG9VLYZ+kqC3AhXgc=",
+      "expect": {
+        "valid": false,
+        "reason": "timestamp_out_of_window"
+      },
+      "body_schema": null
+    }
+  ]
+}

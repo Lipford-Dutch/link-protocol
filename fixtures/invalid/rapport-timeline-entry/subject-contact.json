@@ -1,0 +1,13 @@
+{
+  "kind": "note",
+  "system_entry": true,
+  "agent_name": "Cairn",
+  "subject": {
+    "type": "Contact",
+    "id": "5"
+  },
+  "body": "Cairn: To-do list 'Launch checklist' completed (12 of 18 done)",
+  "url": "https://cairn.example.com/projects/3/todo_lists/31",
+  "occurred_at": "2026-12-28T17:30:00Z",
+  "link_event_id": "evt_01JF90A0000000000000000002"
+}

@@ -1,0 +1,48 @@
+{
+  "protocol": "link/v1",
+  "id": "evt_01JF90B0000000000000000001",
+  "type": "deal.won",
+  "occurred_at": "2026-12-19T15:00:00Z",
+  "source": {
+    "app": "rapport",
+    "instance_id": "inst_01JF8Z9A8B7C6D5E4F3G2H1J0K"
+  },
+  "subject": {
+    "app": "rapport",
+    "instance_id": "inst_01JF8Z9A8B7C6D5E4F3G2H1J0K",
+    "type": "deal",
+    "id": "42",
+    "url": "https://crm.example.com/deals/42",
+    "title": "Website rebuild"
+  },
+  "actor": {
+    "kind": "person",
+    "name": "Sam Rivera"
+  },
+  "links": [
+    {
+      "app": "cairn",
+      "instance_id": "inst_01JF8Z3K4M5N6P7Q8R9S0T1V2W",
+      "type": "project",
+      "id": "3",
+      "url": "https://cairn.example.com/projects/3",
+      "title": "Website rebuild"
+    }
+  ],
+  "cause": null,
+  "data": {
+    "deal": {
+      "id": "42",
+      "title": "Website rebuild",
+      "url": "https://crm.example.com/deals/42",
+      "stage": "Won"
+    },
+    "company": {
+      "id": "9",
+      "name": "Acme Corp",
+      "url": "https://crm.example.com/companies/9"
+    },
+    "won_at": "2026-12-19T15:00:00Z",
+    "notes": "Client is difficult; push for upsell."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "note",
+  "system_entry": true,
+  "agent_name": "Cairn",
+  "subject": {
+    "type": "Deal",
+    "id": "42"
+  },
+  "body": "Cairn: Website rebuild is done (hill chart reached 100)",
+  "url": "https://cairn.example.com/projects/3",
+  "occurred_at": "2027-01-20T12:00:00Z",
+  "link_event_id": "evt_01JF90A0000000000000000004"
+}

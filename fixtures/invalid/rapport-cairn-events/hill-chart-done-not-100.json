@@ -1,0 +1,42 @@
+{
+  "protocol": "link/v1",
+  "id": "evt_01JF90A0000000000000000004",
+  "type": "hill_chart.milestone",
+  "occurred_at": "2027-01-20T12:00:00Z",
+  "source": {
+    "app": "cairn",
+    "instance_id": "inst_01JF8Z3K4M5N6P7Q8R9S0T1V2W"
+  },
+  "subject": {
+    "app": "cairn",
+    "instance_id": "inst_01JF8Z3K4M5N6P7Q8R9S0T1V2W",
+    "type": "project",
+    "id": "3",
+    "url": "https://cairn.example.com/projects/3",
+    "title": "Website rebuild"
+  },
+  "actor": {
+    "kind": "person",
+    "name": "Sam Rivera"
+  },
+  "links": [
+    {
+      "app": "rapport",
+      "instance_id": "inst_01JF8Z9A8B7C6D5E4F3G2H1J0K",
+      "type": "deal",
+      "id": "42",
+      "url": "https://crm.example.com/deals/42",
+      "title": "Website rebuild"
+    }
+  ],
+  "cause": null,
+  "data": {
+    "project": {
+      "id": "3",
+      "name": "Website rebuild",
+      "url": "https://cairn.example.com/projects/3"
+    },
+    "milestone": "done",
+    "position": 99
+  }
+}
