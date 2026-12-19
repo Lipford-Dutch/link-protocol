@@ -1,0 +1,33 @@
+{
+  "protocol": "link/v1",
+  "id": "evt_01JF91A0000000000000000010",
+  "type": "link.deleted",
+  "occurred_at": "2026-12-30T10:05:00Z",
+  "source": {
+    "app": "techat",
+    "instance_id": "inst_01JF8Z7T6U5V4W3X2Y1Z0A9B8C"
+  },
+  "subject": {
+    "app": "techat",
+    "type": "room",
+    "id": "14",
+    "url": "https://chat.example.com/rooms/14",
+    "title": "Website rebuild"
+  },
+  "actor": {
+    "kind": "person",
+    "name": "Alex Chen"
+  },
+  "links": [
+    {
+      "app": "cairn",
+      "instance_id": "inst_01JF8Z3K4M5N6P7Q8R9S0T1V2W",
+      "type": "project",
+      "id": "3",
+      "url": "https://cairn.example.com/projects/3",
+      "title": "Website rebuild"
+    }
+  ],
+  "cause": null,
+  "data": {}
+}

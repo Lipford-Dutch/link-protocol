@@ -1,0 +1,19 @@
+{
+  "protocol": "link/v1",
+  "cache_seconds": 300,
+  "previews": [
+    {
+      "ref": {
+        "type": "card",
+        "id": "88"
+      },
+      "preview": {
+        "type": "todo",
+        "id": "88",
+        "url": "https://cairn.example.com/projects/3/todos/88",
+        "title": "Verify SSL renewal runbook",
+        "updated_at": "2026-12-28T17:35:00Z"
+      }
+    }
+  ]
+}

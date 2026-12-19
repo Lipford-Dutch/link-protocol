@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Lipford-Dutch/link-protocol/main/schemas/cairn-techat-item-create-request.schema.json",
+  "title": "techat -> cairn: Send to Cairn (create card or to-do)",
+  "description": "Body Techat sends to Cairn's POST /api/projects/{project_id}/items with its Link token (scope items:write) and Idempotency-Key: techat:<message|thread>:<id>:cairn:<kind>. Only ever sent after a person clicked Send to Cairn. Closed object: no message body dump, attachments, secrets or agent auto-start fields; visible_to_clients is always false.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol", "kind", "project_id", "title", "external_ref", "visible_to_clients", "trigger"],
+  "properties": {
+    "protocol": { "$ref": "common.schema.json#/$defs/protocol" },
+    "kind": {
+      "description": "Whether to create a board card or a to-do item in the linked Cairn project.",
+      "enum": ["card", "todo"]
+    },
+    "project_id": {
+      "description": "The linked Cairn project id.",
+      "$ref": "common.schema.json#/$defs/record_id"
+    },
+    "title": {
+      "allOf": [
+        { "$ref": "common.schema.json#/$defs/plain_text" },
+        { "minLength": 1 }
+      ]
+    },
+    "target_id": {
+      "description": "Optional non-automated column id (for card) or to-do list id (for todo), or null for the project default.",
+      "oneOf": [
+        { "type": "null" },
+        { "$ref": "common.schema.json#/$defs/record_id" }
+      ]
+    },
+    "external_ref": {
+      "description": "Backlink to the originating Techat message or thread. Stored as a team-only link on the created Cairn item.",
+      "allOf": [
+        { "$ref": "common.schema.json#/$defs/record_ref" },
+        {
+          "required": ["title"],
+          "properties": {
+            "app": { "const": "techat" },
+            "type": { "enum": ["message", "thread"] }
+          }
+        }
+      ]
+    },
+    "visible_to_clients": {
+      "description": "Internal Techat links on Cairn items are strictly team-only and never exposed to the client role.",
+      "const": false
+    },
+    "trigger": {
+      "description": "Always user_action in v1: a person explicitly clicked Send to Cairn. Bots, slash commands and automations never create Cairn items or start coding agents.",
+      "const": "user_action"
+    }
+  }
+}

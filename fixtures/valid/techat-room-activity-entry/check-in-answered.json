@@ -1,0 +1,10 @@
+{
+  "kind": "activity_summary",
+  "system_entry": true,
+  "source_app": "cairn",
+  "room_id": "14",
+  "body": "Cairn: Check-in 'What did you ship this week?' answered (4 responses)",
+  "url": "https://cairn.example.com/projects/3/check_ins/19",
+  "occurred_at": "2026-12-29T16:00:00Z",
+  "link_event_id": "evt_01JF91A0000000000000000005"
+}

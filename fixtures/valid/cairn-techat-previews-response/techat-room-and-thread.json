@@ -1,0 +1,42 @@
+{
+  "protocol": "link/v1",
+  "cache_seconds": 300,
+  "previews": [
+    {
+      "ref": {
+        "url": "https://chat.example.com/rooms/14"
+      },
+      "preview": {
+        "type": "room",
+        "id": "14",
+        "url": "https://chat.example.com/rooms/14",
+        "title": "Website rebuild",
+        "status": "Active",
+        "subtitle": "Team room",
+        "updated_at": "2026-12-28T17:40:00Z"
+      }
+    },
+    {
+      "ref": {
+        "type": "thread",
+        "id": "thr_201"
+      },
+      "preview": {
+        "type": "thread",
+        "id": "thr_201",
+        "url": "https://chat.example.com/rooms/14/threads/thr_201",
+        "title": "Launch readiness checklist",
+        "status": "Active",
+        "subtitle": "Website rebuild",
+        "updated_at": "2026-12-28T17:20:00Z"
+      }
+    },
+    {
+      "ref": {
+        "type": "room",
+        "id": "999"
+      },
+      "preview": null
+    }
+  ]
+}

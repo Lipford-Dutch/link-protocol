@@ -1,0 +1,15 @@
+{
+  "protocol": "link/v1",
+  "kind": "card",
+  "project_id": "3",
+  "title": "Fix checkout timeout on Safari",
+  "external_ref": {
+    "app": "techat",
+    "type": "room",
+    "id": "14",
+    "url": "https://chat.example.com/rooms/14",
+    "title": "Website rebuild"
+  },
+  "visible_to_clients": false,
+  "trigger": "user_action"
+}
